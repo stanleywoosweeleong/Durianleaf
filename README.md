@@ -24,3 +24,13 @@ No build or dependencies are needed. Serve this directory with `python3 -m http.
 Evidence was reviewed at abstract level. Approximately two weeks refers to leaf expansion, not the whole tip-to-hardening period. The reported 100–133-day longevity is study-specific. No fixed hardening interval or flower-induction readiness interval is asserted. No Musang King-specific developmental schedule is established by these abstracts.
 
 Journal records are local to each browser, device and site origin. Back up regularly. External citation links need internet access. The app does not determine flowering readiness or prescribe flower-induction treatments.
+
+## Section navigation
+
+Navigation follows the [Symbiosis](https://stanleywoosweeleong.github.io/Symbiosis/) pattern: sticky pill tabs on desktop (1100px and wider); a fixed current-section bar, previous/next controls, progress line and section picker on smaller screens. Five destinations cover Overview, Leaf journey, My orchard, Flowering and Sources. The active section follows manual scrolling. Hash links, browser Back/Forward, English/中文 labels, reduced motion and keyboard dismissal are supported.
+
+The v2 service worker precaches the navigation script and versioned app/style URLs. Existing journal storage keys remain unchanged. On a worker update, an already controlled page reloads once to use the new app shell.
+
+### Navigation checks
+
+With Playwright available and a local server running, use `node tests/navigation.cjs`. Set `APP_URL` if the app is served at a different origin/path, and optionally `CHROMIUM_PATH` to an installed Chromium executable. Checks cover navigation boundaries, picker dismissal and focus, Back, deep links, language, preserved journal records, responsive layout, scroll tracking and offline navigation.
