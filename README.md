@@ -6,7 +6,7 @@ Live: https://stanleywoosweeleong.github.io/Durianleaf/
 
 ## Features
 
-- Leaf stages: visible tip, opening, expansion, hardening and mature flush.
+- Leaf stages: visible tip, opening, expansion, hardening and mature flush. Numbered vertical cards on phones and a grid on wider screens keep every stage accessible without horizontal scrolling.
 - Current research findings, source links and practical guidance on applying them to orchard observations.
 - Multiple flush records, dated observations, notes, flowering and leaf-fall milestones.
 - Local device storage; JSON export/import; no backend, telemetry or account.

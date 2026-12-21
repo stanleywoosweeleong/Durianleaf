@@ -57,7 +57,7 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(wasControlled && !refreshing){refreshing=true;location.reload();}
  });
- navigator.serviceWorker.register('./sw.js?v=4',{updateViaCache:'none'}).then(registration=>{
+ navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'}).then(registration=>{
   if(wasControlled) return registration.update();
  }).catch(()=>{
   if(!navigator.serviceWorker.controller) toast(t('Offline setup unavailable. You can still use the online app.','暂时无法设置离线功能，仍可在线使用。'));
