@@ -63,6 +63,8 @@ assert.match($('.look').textContent, /Masa untuk lihat semula hari ini/);
 assert.match($('.flush-card').textContent, /Dijangka matang sepenuhnya/);
 assert.ok($$('.stage-day.sourced').some(e => /Kira-kira hari 42/.test(e.textContent)));
 assert.ok($$('.stage-day.sourced').some(e => /Kira-kira 2 minggu/.test(e.textContent)));
+assert.ok($$('.stage-day.est').some(e => /hari 14–42 \(anggaran\)/.test(e.textContent)));
+assert.equal($$('.stage-day').filter(e => /Tiada data hari/.test(e.textContent)).length, 0);
 $('.add-observation').click();
 assert.ok($('.obs-form'));
 assert.equal($('[data-choice][aria-pressed="true"]').dataset.choice, 'opening');

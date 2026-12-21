@@ -68,6 +68,7 @@ main{max-width:1120px;margin:0 auto;padding:0 16px 40px}
 .stage-name{display:block;font-size:1.1875rem;font-weight:750;line-height:1.25;margin-bottom:4px}
 .stage-day{display:block;width:fit-content;margin:0 0 6px;padding:3px 10px;border-radius:7px;font-size:1rem;font-weight:750;background:#ebe8db;color:#3b4430}
 .stage-day.sourced{background:#d6e6bd;color:#1f3a1a}
+.stage-day.est{background:#fff3dd;color:#5c3f08;border:2px dashed #c9922e;padding:1px 8px}
 .stage-desc{display:block;font-size:1rem;font-weight:500;line-height:1.5;color:var(--sub)}
 .stage-next{margin:0 12px 12px;padding:12px 14px;border-radius:10px;background:#e3f0d7;border-left:6px solid var(--green2)}
 .stage-next b{display:block;font-size:1.0625rem;margin-bottom:4px}
