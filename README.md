@@ -1,6 +1,6 @@
 # Durian Leaf
 
-A self-contained, bilingual (English / 简体中文) PWA for observing durian leaf development and keeping an orchard journal.
+A self-contained, trilingual (English / 简体中文 / Bahasa Melayu) PWA for observing durian leaf development and keeping an orchard journal.
 
 Live: https://stanleywoosweeleong.github.io/Durianleaf/
 
@@ -27,10 +27,14 @@ Journal records are local to each browser, device and site origin. Back up regul
 
 ## Section navigation
 
-Navigation follows the [Symbiosis](https://stanleywoosweeleong.github.io/Symbiosis/) pattern: sticky pill tabs on desktop (1100px and wider); a fixed current-section bar, previous/next controls, progress line and section picker on smaller screens. Five destinations cover Overview, Leaf journey, My orchard, Flowering and Sources. The active section follows manual scrolling. Hash links, browser Back/Forward, English/中文 labels, reduced motion and keyboard dismissal are supported.
+Navigation follows the [Symbiosis](https://stanleywoosweeleong.github.io/Symbiosis/) pattern: sticky pill tabs on desktop (1100px and wider); a fixed current-section bar, previous/next controls, progress line and section picker on smaller screens. Five destinations cover Overview, Leaf journey, My orchard, Flowering and Sources. The active section follows manual scrolling. Hash links, browser Back/Forward, English/中文/Bahasa Melayu labels, reduced motion and keyboard dismissal are supported.
 
 The service worker precaches the navigation script and versioned app/style URLs. Existing journal storage keys remain unchanged. On a worker update, an already controlled page reloads once to use the new app shell.
 
 ### Navigation checks
 
 With Playwright available and a local server running, use `node tests/navigation.cjs`. Set `APP_URL` if the app is served at a different origin/path, and optionally `CHROMIUM_PATH` to an installed Chromium executable. Checks cover navigation boundaries, picker dismissal and focus, Back, deep links, language, preserved journal records, responsive layout, scroll tracking and offline navigation.
+
+Language selection is saved on this device and works offline. Malay covers guidance, stages, references summaries, navigation, journal controls and messages. Bibliographic titles, author names and user-entered notes retain their original language.
+
+Run `node tests/languages.cjs` with the same `APP_URL` and optional `CHROMIUM_PATH` settings to check Malay translation coverage, all three language choices, preference persistence, draft and journal preservation, backup messages, responsive layouts and offline language switching.

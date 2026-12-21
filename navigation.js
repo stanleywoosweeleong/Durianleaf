@@ -19,7 +19,7 @@
   let targetY = null;
   let dialogHasHistory = false;
   let returnFocus = null;
-  const text = (en,zh) => language === 'zh' ? zh : en;
+  const text = (en,zh,ms) => language === 'ms' ? (ms ?? window.durianMalay.phrases[en] ?? en) : language === 'zh' ? zh : en;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const name = section => text(section.en,section.zh);
   const exists = id => sections.some(s => s.id === id);
@@ -28,9 +28,9 @@
     current = id;
     const index = sections.findIndex(s => s.id === id);
     const section = sections[index];
-    byId('section-count').textContent = text(`Section ${index+1} of ${sections.length}`,`第 ${index+1} / ${sections.length} 节`);
+    byId('section-count').textContent = text(`Section ${index+1} of ${sections.length}`,`第 ${index+1} / ${sections.length} 节`,`Bahagian ${index+1} daripada ${sections.length}`);
     byId('section-name').textContent = name(section);
-    picker.setAttribute('aria-label',text(`Choose section. Current: ${name(section)}`,`选择章节。当前：${name(section)}`));
+    picker.setAttribute('aria-label',text(`Choose section. Current: ${name(section)}`,`选择章节。当前：${name(section)}`,`Pilih bahagian. Semasa: ${name(section)}`));
     byId('section-prev').disabled = index === 0;
     byId('section-next').disabled = index === sections.length-1;
     byId('nav-progress-fill').style.width = `${index/(sections.length-1)*100}%`;

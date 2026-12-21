@@ -31,14 +31,14 @@ const url=process.env.APP_URL||'http://localhost:3000/Durianleaf/';
  // Language switches preserve the active destination when the control is in view.
  await page.setViewportSize({width:1440,height:900});
  await page.locator('#desktop-nav a[href="#flowering"]').click();
- await page.locator('#language').click();assert.equal(await page.locator('#section-name').innerText(),'开花判断');
+ await page.locator('#language').selectOption('zh');assert.equal(await page.locator('#section-name').innerText(),'开花判断');
  await page.setViewportSize({width:390,height:844});
  await page.locator('#section-picker').click();assert.match(await page.locator('#section-dialog-title').innerText(),/榴莲/);
  await page.locator('#close-sections').click();await page.waitForTimeout(150);
  // Deep links work across reloads; existing journal storage is untouched.
  await page.goto(url+'#journal');await page.locator('#tree').fill('Navigation regression tree');await page.locator('#flush-form button').click();
  await page.reload();assert.equal(await page.locator('.flush-card').count(),1);assert.equal(await page.locator('#section-name').innerText(),'我的果园');
- await page.locator('#language').click();
+ await page.locator('#language').selectOption('en');
  for(const width of [320,390,768,1100,1440]){
   await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${width}`);
   assert.equal(await page.locator('#desktop-nav').isVisible(),width>=1100);
