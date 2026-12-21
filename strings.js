@@ -19,7 +19,7 @@ window.DL = {
 
   /* Leaf stages tab */
   eyebrow: {en:"THE ORCHARD NOTEBOOK", zh:"果园观察手记", ms:"BUKU CATATAN KEBUN"},
-  headline: {en:"Every flush<br>has a story.", zh:"每一批新叶，<br>都有自己的节奏。", ms:"Setiap pucuk baharu<br>ada ceritanya."},
+  headline: {en:"<span>Every flush</span> <span>has a story.</span>", zh:"<span>每一批新叶，</span><span>都有自己的节奏。</span>", ms:"<span>Setiap pucuk baharu</span> <span>ada ceritanya.</span>"},
   intro: {en:"Follow your durian leaves from the first new tip to a mature flush. Observe first. Let the evidence guide you.", zh:"从新梢露尖到整批叶成熟，记录榴莲叶片的变化。先观察，再让证据帮助判断。", ms:"Ikuti perkembangan daun durian daripada pucuk mula kelihatan hingga seluruh kelompok daun matang. Perhatikan dahulu. Gunakan bukti untuk membantu penilaian."},
   checkTitle: {en:"Which stage is your flush at?", zh:"你的新梢到了哪个阶段？", ms:"Pucuk anda di peringkat mana?"},
   checkHelp: {en:"Look at the youngest leaves on one shoot, then tap the picture that matches what you see.", zh:"看看一根枝梢上最嫩的叶片，然后点选和你看到的最相似的图。", ms:"Lihat daun paling muda pada satu pucuk, kemudian tekan gambar yang paling sepadan dengan apa yang anda lihat."},
@@ -127,6 +127,7 @@ window.DL = {
 
   dayCount: {en:"Days from stage 1", zh:"从阶段1算起", ms:"Hari dari peringkat 1"},
   colon: {en:": ", zh:"：", ms:": "},
+  whyDays: {en:"How these days were worked out", zh:"这些天数是怎么来的？", ms:"Bagaimana hari ini dikira"},
   lastsLabel: {en:"How long it lasts", zh:"持续多久", ms:"Berapa lama"},
   matureWindow: {en:"Expected fully mature around {a} to {b}, 45–60 days after the tip [7].", zh:"预计在{a}至{b}左右完全成熟（露尖后45–60天 [7]）。", ms:"Dijangka matang sepenuhnya sekitar {a} hingga {b}, 45–60 hari selepas pucuk [7]."},
   refFindings7: {en:"Findings: advice from the Kasetsart University Plant Health Clinic (Kamphaeng Saen campus) that a durian leaf flush is fully mature when it is about 45–60 days old.", zh:"研究结果：泰国农业大学（甘烹盛校区）植物健康诊所建议：榴莲新叶约45–60天时完全成熟。", ms:"Dapatan: nasihat Klinik Kesihatan Tumbuhan Universiti Kasetsart (kampus Kamphaeng Saen) bahawa kelompok daun durian matang sepenuhnya apabila berumur kira-kira 45–60 hari."},

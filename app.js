@@ -76,15 +76,18 @@ function applyText() {
 
 /* ---------- Leaf stages tab ---------- */
 let chosenStage = null;
+const openFoot = new Set();
 function renderStages() {
  $('#stage-cards').innerHTML = stages.map((s, i) => {
   const open = chosenStage === s.id, nxt = stages[i+1];
   return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-day${s.lastsEst ? ' est' : ' sourced'}">${tx('lastsLabel')}${tx('colon')}${esc(pick(s.lasts))}</span><span class="stage-day${s.dayEst ? ' est' : s.measured || s.id === 'tip' ? ' sourced' : ''}">${tx('dayCount')}${tx('colon')}${esc(pick(s.day))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
    + `<div class="stage-next" id="next-${s.id}"${open ? '' : ' hidden'}><b>${tx('doNow')}</b><p>${esc(pick(s.next))}</p>${nxt ? `<p class="next-stage">${tx('nextStage')}<strong>${esc(pick(nxt.name))}</strong></p>` : ''}</div>`
-   + `<div class="stage-foot"><p class="timing"><b>${tx('lastsLabel')}${tx('colon')}</b>${esc(pick(s.lastsText))}</p><p class="timing"><b>${tx('dayCount')}${tx('colon')}</b>${esc(pick(s.timing))}</p></div></div>`;
+   + `<div class="stage-foot${openFoot.has(s.id) ? ' open' : ''}"><button type="button" class="foot-toggle" data-foot="${s.id}" aria-expanded="${openFoot.has(s.id)}">${tx('whyDays')}</button><p class="timing"><b>${tx('lastsLabel')}${tx('colon')}</b>${esc(pick(s.lastsText))}</p><p class="timing"><b>${tx('dayCount')}${tx('colon')}</b>${esc(pick(s.timing))}</p></div></div>`;
  }).join('') + (chosenStage ? '' : `<p class="pick-first">${tx('pickFirst')}</p>`);
 }
 $('#stage-cards').addEventListener('click', e => {
+ const f = e.target.closest('.foot-toggle');
+ if (f) { const id = f.dataset.foot; if (openFoot.has(id)) openFoot.delete(id); else openFoot.add(id); const box = f.parentElement; box.classList.toggle('open', openFoot.has(id)); f.setAttribute('aria-expanded', String(openFoot.has(id))); return; }
  const b = e.target.closest('.stage-pick'); if (!b) return;
  chosenStage = chosenStage === b.dataset.stage ? null : b.dataset.stage;
  renderStages();

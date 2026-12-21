@@ -1,7 +1,7 @@
 /* Network first with no HTTP cache, so every open gets the newest files; the cache is the offline copy.
    Bump CACHE and the ?v= numbers in index.html together. */
-const CACHE = 'durianleaf-v20';
-const ASSETS = ['./', './index.html', './style.css?v=20', './strings.js?v=20', './app.js?v=20', './manifest.webmanifest', './og-image.png',
+const CACHE = 'durianleaf-v21';
+const ASSETS = ['./', './index.html', './style.css?v=21', './strings.js?v=21', './app.js?v=21', './manifest.webmanifest', './og-image.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/leaf.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(p => new Request(p, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('durianleaf-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

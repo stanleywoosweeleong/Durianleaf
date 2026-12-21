@@ -65,6 +65,14 @@ assert.ok($$('.stage-day.sourced').some(e => /Kira-kira hari 42/.test(e.textCont
 assert.ok($$('.stage-day.sourced').some(e => /Kira-kira 2 minggu/.test(e.textContent)));
 assert.ok($$('.stage-day.est').some(e => /hari 14–42 \(anggaran\)/.test(e.textContent)));
 assert.equal($$('.stage-day').filter(e => /Tiada data hari/.test(e.textContent)).length, 0);
+assert.equal($$('.foot-toggle').length, 5);
+assert.match($('.foot-toggle').textContent, /Bagaimana hari ini dikira/);
+$('.foot-toggle').click();
+assert.ok($('.stage-foot').classList.contains('open'));
+assert.equal($('.foot-toggle').getAttribute('aria-expanded'), 'true');
+$('.foot-toggle').click();
+assert.ok(!$('.stage-foot').classList.contains('open'));
+assert.equal($$('.hero h1 span').length, 2);
 $('.add-observation').click();
 assert.ok($('.obs-form'));
 assert.equal($('[data-choice][aria-pressed="true"]').dataset.choice, 'opening');
