@@ -144,9 +144,12 @@ function renderVerdict() {
 }
 $('#fc-questions').addEventListener('click', e => {
  const b = e.target.closest('[data-fc]'); if (!b) return;
+ const had = !!flowerVerdict();
  fc[b.dataset.fc] = b.dataset.v;
  document.querySelectorAll(`[data-fc="${b.dataset.fc}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
  renderVerdict();
+ // The first verdict appears below the questions: bring it into view.
+ if (!had && flowerVerdict()) { const box = $('#fc-result'); if (box.scrollIntoView) box.scrollIntoView({behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); }
 });
 
 /* ---------- Sources tab ---------- */
