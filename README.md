@@ -1,40 +1,39 @@
-# Durian Leaf
+# 榴莲叶片 · Durian Leaf · Daun Durian
 
-A self-contained, trilingual (English / 简体中文 / Bahasa Melayu) PWA for observing durian leaf development and keeping an orchard journal.
+A free, offline, trilingual (中文 / English / Malay) PWA for durian growers: tap the picture that matches your shoot to see which leaf-flush stage it is at and what to do next, and keep a simple flush journal on the phone.
 
 Live: https://stanleywoosweeleong.github.io/Durianleaf/
 
-## Features
+## What is in it
 
-- Leaf stages: visible tip, opening, expansion, hardening and mature flush. Numbered vertical cards on phones and a grid on wider screens keep every stage accessible without horizontal scrolling.
-- Current research findings, source links and practical guidance on applying them to orchard observations.
-- Multiple flush records, dated observations, notes, flowering and leaf-fall milestones.
-- Local device storage; JSON export/import; no backend, telemetry or account.
-- Offline app shell, web app manifest, installable icons and relative paths compatible with `/Durianleaf/`.
+- **Leaf stages**: five drawn stages (tip, opening, full expansion, hardening, mature flush). Tapping a picture opens "what to do now" and the next stage to watch for.
+- **My orchard**: flush journal with a "look again by" date for each flush, observations entered with tappable stage buttons, JSON backup export/import. Records stay in the browser on that phone.
+- **Flowering**: what a mature flush does and does not tell you about flowering.
+- **Sources**: the three studies, their findings and their limits, with DOI or publisher links.
 
-## Run
+## Standard features (same as PhotoSyn and the other recent apps)
 
-No build or dependencies are needed. Serve this directory with `python3 -m http.server 3000 --bind 0.0.0.0`. Open the local origin in a browser. Service workers require HTTPS or localhost. GitHub Pages publishes the main branch root.
+- First launch shows a full-screen language picker (中文 / English / Malay); the header button shows the current language (中文 / EN / BM) and reopens it.
+- One header row: logo and name, then language, Aa text size (3 steps) and Share at top right.
+- Share box: offline QR code of the GitHub Pages address, WhatsApp share, copy link, install button, Woo Brothers link. Open Graph image for WhatsApp link previews.
+- Paper-white background, large dark text (base 17px), rectangular buttons, no dropdowns, no placeholder text.
+- Own manifest id `/Durianleaf/`; icons are a drawn durian leaf with no text.
+- Service worker fetches fresh files on every open (`cache: 'no-cache'`) and keeps an offline copy. When a new version takes over, a "new version is ready" button appears. Bump `CACHE` in `sw.js` and every `?v=` in `index.html` together.
+
+## Files
+
+`index.html` (layout, share box, QR), `strings.js` (all text in three languages, stage data), `app.js` (logic), `style.css`, `sw.js`, `manifest.webmanifest`, `icons/`, `og-image.png`.
+
+Storage keys are unchanged from earlier versions (`durianleaf-journal-v1`, `durianleaf-language`), so existing journals carry over. Old links `#journal` and `#evidence` open the matching tab.
+
+## Check
+
+`npm i jsdom` somewhere, then `NODE_PATH=<that>/node_modules node tests/app.test.cjs`.
 
 ## Evidence
 
-1. Ogawa K, Furukawa A, Hagihara A, Abdullah AM, Awang M. (1995). *Morphological and phenological characteristics of leaf development of Durio zibethinus Murray (Bombacaceae).* Journal of Plant Research 108:511–515. [Record and abstract](https://consensus.app/papers/ogawa-furukawa-morphological-and-phenological-characteristics-of/w:7818f700-d50c-4199-85be-47469501d3b6/?utm_source=chatgpt).
-2. Vincent G. (2005 online; 2006 issue). *Leaf Life Span Plasticity in Tropical Seedlings Grown under Contrasting Light Regimes.* Annals of Botany 97:245–255. [Record and abstract](https://consensus.app/papers/vincent-leaf-life-span-plasticity-in-tropical-seedlings/w:3f7b5c01-47b6-46a1-b70d-3e49b6c9d7da/?utm_source=chatgpt).
+1. Ogawa K, Furukawa A, Hagihara A, Abdullah AM, Awang M (1995). Morphological and phenological characteristics of leaf development of *Durio zibethinus* Murray (Bombacaceae). *Journal of Plant Research* 108: 511–515. https://doi.org/10.1007/BF02344241
+2. Vincent G (2006). Leaf life span plasticity in tropical seedlings grown under contrasting light regimes. *Annals of Botany* 97(2): 245–255. https://doi.org/10.1093/aob/mcj023
+3. Siriphanich J, Pakcharoen A, Mohpraman K, Tisarum R (2011). The effect of shading and leaf flushing on the ripening pattern of durians. *J. Japan. Soc. Hort. Sci.* 80: 365–371 (methods, p. 366). https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en
 
-Ogawa et al. (1995) measured about two weeks of rapid expansion after leaves had already emerged. [Siriphanich et al. (2011), p. 366](https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2) observed 42 days from bud break to a hardened canopy flush in three fruit-bearing, 15-year-old Mon Thong trees. This is neither a Musang King schedule nor a flowering threshold. Once a mature flush is logged, the journal shows the interval from recorded tip emergence to the first such observation.
-
-Journal records are local to each browser, device and site origin. Back up regularly. External citation links need internet access. The app does not determine flowering readiness or prescribe flower-induction treatments.
-
-## Section navigation
-
-Navigation follows the [Symbiosis](https://stanleywoosweeleong.github.io/Symbiosis/) pattern: sticky pill tabs on desktop (1100px and wider); a fixed current-section bar, previous/next controls, progress line and section picker on smaller screens. Five destinations cover Overview, Leaf journey, My orchard, Flowering and Sources. The active section follows manual scrolling. Hash links, browser Back/Forward, English/中文/Bahasa Melayu labels, reduced motion and keyboard dismissal are supported.
-
-The service worker precaches the navigation script and versioned app/style URLs. Existing journal storage keys remain unchanged. On a worker update, an already controlled page reloads once to use the new app shell.
-
-### Navigation checks
-
-With Playwright available and a local server running, use `node tests/navigation.cjs`. Set `APP_URL` if the app is served at a different origin/path, and optionally `CHROMIUM_PATH` to an installed Chromium executable. Checks cover navigation boundaries, picker dismissal and focus, Back, deep links, language, preserved journal records, responsive layout, scroll tracking and offline navigation.
-
-Language selection is saved on this device and works offline. Malay covers guidance, stages, references summaries, navigation, journal controls and messages. Bibliographic titles, author names and user-entered notes retain their original language.
-
-Run `node tests/languages.cjs` with the same `APP_URL` and optional `CHROMIUM_PATH` settings to check Malay translation coverage, all three language choices, preference persistence, draft and journal preservation, backup messages, responsive layouts and offline language switching.
+The app does not judge flowering readiness or prescribe flower-induction treatments.

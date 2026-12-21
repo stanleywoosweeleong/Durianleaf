@@ -1,65 +1,303 @@
 'use strict';
-const $ = selector => document.querySelector(selector);
-const KEY = 'durianleaf-journal-v1';
-const stages = [
- {id:'tip', en:'Tip emergence', zh:'新梢萌发', desc:'A pointed new shoot becomes visible. Young leaves are still folded.', descZh:'尖状新梢露出，幼叶仍然折叠。', timing:'No verified duration from visible tip to leaf opening.', timingZh:'尚未核实从露尖到展叶的固定天数。'},
- {id:'opening', en:'Leaf opening', zh:'叶片展开', desc:'Small leaves separate and unfold. Record the first clearly opened leaf.', descZh:'小叶逐渐分离、展开，记录第一片明显展开的叶。', timing:'Opening is a milestone; a separate duration was not verified.', timingZh:'展叶是观察节点；尚未核实此阶段独立的持续时间。'},
- {id:'expanded', en:'Full expansion', zh:'叶片长足', desc:'Leaves increase in length and width, then stop getting larger. They may still feel soft.', descZh:'叶片长宽增加后停止变大，此时可能仍然柔软。', timing:'About two weeks of rapid growth after measurement began on already emerged leaves [1].', timingZh:'马来西亚一项研究从已露出的叶片开始测量，随后约两周叶片快速长大 [1]。', measured:true},
- {id:'hardened', en:'Leaf hardening', zh:'叶片硬化', desc:'Leaves become firmer and darker green after expansion. Check the youngest leaves too.', descZh:'叶片长足后逐渐变硬、转深绿，也要观察最年轻的叶片。', timing:'42 days from bud break to a hardened flush in three fruit-bearing, 15-year-old Mon Thong trees in eastern Thailand [3]. This is not a Musang King timetable.', timingZh:'泰国东部一项研究中，3棵15年生、已挂果的金枕榴莲从萌芽到整批新叶硬化用了42天 [3]。这不是猫山王的固定时间表。'},
- {id:'mature', en:'Mature flush', zh:'整批叶成熟', desc:'The youngest leaves have hardened and shoot extension has stopped. Note any new flush.', descZh:'最年轻的叶也已硬化，新梢停止伸长；同时留意是否又抽新梢。', timing:'Observe the whole flush. Maturity alone does not establish flowering readiness.', timingZh:'观察整批叶，叶片成熟本身不能证明已适合催花。'}
-];
-const extraStages = [{id:'flower-buds',en:'Flower buds visible',zh:'出现花芽'},{id:'flowering',en:'Flowers open',zh:'开花'},{id:'fruit-set',en:'Fruit set observed',zh:'观察到坐果'},{id:'leaf-fall',en:'Leaf fall observed',zh:'观察到落叶'},{id:'other',en:'Other observation',zh:'其他观察'}];
-const allStages = [...stages,...extraStages];
-const zh = {
- eyebrow:'果园观察手记',headline:'每一批新叶，<br>都有自己的节奏。',intro:'从新梢露尖到整批叶成熟，记录榴莲叶片的变化。先观察，再让证据帮助判断。',start:'+ 记录一批新叶',researchLink:'查看研究依据 ↗',artLabel:'Durio zibethinus · 新的开始',navStages:'01 / 叶片生长过程',navJournal:'02 / 我的果园',navEvidence:'03 / 研究依据',observe:'仔细观察',journey:'从新梢露尖到成熟叶',journeyNote:'各阶段可能重叠；同一枝梢上的叶片并非同时萌发。',clockTitle:'先确定从哪一天开始计时。',clock:"马来西亚的研究从已经露出的叶片开始测量，随后约两周叶片快速长大 [1]。另一项泰国研究中，3棵成年金枕榴莲从萌芽到整批新叶硬化用了42天 [3]。这些数字不能用来推算首次展叶，也不是猫山王的固定时间表。",yourObservations:'你的观察记录',orchard:'我的果园日志',private:'保存在本设备 · 无需账号',newFlush:'开始记录一批新叶',treeLabel:'树木 / 新梢名称',tipLabel:'首次露尖日期',locationLabel:'地点（选填）',saveFlush:'创建观察日志',trackingHelp:'给新梢做标记，每隔3–4天拍照，记录实际变化，避免仅凭叶龄判断成熟。',emptyTitle:'多一点观察，多一分了解。',emptyText:'添加第一批新叶，逐步记录展叶、长足、硬化及开花情况。',export:'↓ 导出备份',import:'↑ 导入备份',backupNote:'请定期导出。清除浏览器数据会删除日志。导入会添加新记录，不会覆盖已有记录。',flowerEyebrow:'叶片与开花的联系',flowerTitle:'叶片成熟是一个节点。<br>开花要看整体情况。',decTitle:'12月抽叶 → 1月开花？',decText:"如果12月初抽梢，1月初可检查最年轻的叶片。若叶片仍软，或新梢仍在伸长，就继续观察。1月至2月是观察时段，不是催花期限。",lookTitle:'观察整批叶的状态',lookText:'查看叶片是否停止变大、变硬、转深绿，尤其是最年轻的叶。记录枝梢是否停止伸长、是否又抽新梢。这些现象本身不能证明树已适合开花。',researchTitle:'研究实际说明了什么',flowerResearch:'Ogawa等观察到花芽形成会抑制新叶萌发 [1]。这并不证明12月抽叶一定妨碍1月开花，也不是催花处理方案。',flowerLimit:"如果之前的花已经开放，要分清是没有坐果，还是坐果后幼果脱落；两者都不等于没有开花。本应用不提供催花控水、药剂或施肥处方。",sourceEyebrow:'了解证据与未知',sources:'以研究为依据',evidenceScope:"田间研究与适用范围",weeks:'周',days:'天',statExpansion:"马来西亚一项研究从已露出的叶片开始测量，随后约两周叶片快速长大 [1]。",statHardening:"泰国3棵成年金枕榴莲从萌芽到整批新叶硬化的观察记录 [3]，不是猫山王的固定时间表。",lightStat:'光照有影响',statLight:'苗木试验发现，弱光下叶片寿命较长 [2]；成年果园树可能不同。',guidanceTitle:'如何参考这些研究',guidanceLimits:'马来西亚研究开始测量时，叶片已经露出；停止长大时仍呈浅绿色 [1]。泰国的硬化记录来自3棵15年生、已挂果的金枕榴莲 [3]。这些结果反映研究对象的情况，并未确立猫山王的展叶、硬化或催花时间表。判断时应观察最年轻的叶片和整批新叶的状态，而非仅凭叶龄。',footer:'耐心观察，认真记录，让理解慢慢生长。',offlineFooter:'安装后可离线使用。日志保存在当前浏览器。',addObservation:'添加观察',date:'日期',stage:'观察阶段',noteLabel:'备注（选填）',saveObservation:'保存观察'
-};
-const en = {};
-document.querySelectorAll('[data-t]').forEach(el=>{en[el.dataset.t]=el.innerHTML;});
-let lang = 'en';
-try { const saved = localStorage.getItem('durianleaf-language'); lang = ['en','zh','ms'].includes(saved) ? saved : 'en'; } catch {}
-let journals = [];
-let loadFailed = false;
-try { const raw=localStorage.getItem(KEY); if(raw) {const parsed=JSON.parse(raw); if(!validRecords(parsed)) throw Error(); journals=parsed;} } catch { loadFailed = true; }
-let activeId = null;
-let installPrompt;
-function localDate(){const d = new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-function isDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const d = new Date(v+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===v;}
-function validRecords(v){return Array.isArray(v)&&v.length<=500&&v.every(r=>r&&typeof r.id==='string'&&r.id.length<=100&&typeof r.name==='string'&&r.name.trim().length>0&&r.name.length<=80&&typeof r.location==='string'&&r.location.length<=100&&isDate(r.tipDate)&&r.tipDate<=localDate()&&Array.isArray(r.observations)&&r.observations.length<=2000&&r.observations.every(o=>o&&typeof o.id==='string'&&o.id.length<=100&&isDate(o.date)&&o.date>=r.tipDate&&o.date<=localDate()&&allStages.some(s=>s.id===o.stage)&&typeof o.note==='string'&&o.note.length<=1000))&&new Set(v.map(r=>r.id)).size===v.length;}
-function daysSince(v,end=localDate()){return Math.floor((Date.parse(end+'T00:00:00Z')-Date.parse(v+'T00:00:00Z'))/86400000);}
-function t(a,b,c){return lang==='ms'?(c ?? window.durianMalay.phrases[a] ?? a):lang==='zh'?b:a;}
-function stageName(id){const s=allStages.find(s=>s.id===id);return s?t(s.en,s.zh):id;}
-function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),5000);}
-function persist(next){try{localStorage.setItem(KEY,JSON.stringify(next));journals=next;renderJournal();return true;}catch{toast(t('Could not save. Export a backup and check browser storage.','无法保存，请导出备份并检查浏览器存储空间。'));return false;}}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderStages(){ $('#stage-cards').innerHTML=stages.map((s,i)=>`<article class="stage-card ${s.measured?'measured':''}"><div class="stage-number">0${i+1}<svg class="stage-symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 26Q2 6 27 4Q29 24 10 26M7 29 24 8" fill="${['#bda372','#c9bf8c','#b5cd88','#82a267','#547e4f'][i]}" stroke="#48683e" stroke-width="1"/></svg></div><h3>${t(s.en,s.zh)}</h3><div class="stage-cn">${lang==='en'?s.zh:s.en}</div><p>${t(s.desc,s.descZh)}</p><span class="badge">${s.measured?t('MEASURED IN STUDY','研究记录'):t('OBSERVATION MILESTONE','观察节点')}</span><div class="timing">${t(s.timing,s.timingZh)}</div></article>`).join('');$('#obs-stage').innerHTML=allStages.map(s=>`<option value="${s.id}">${t(s.en,s.zh)}</option>`).join('');}
-function renderReferences(){ $('#references').innerHTML=`<article class="reference"><span class="ref-number">[1]</span><div><h3><a href="https://doi.org/10.1007/BF02344241" target="_blank" rel="noopener noreferrer">Morphological and phenological characteristics of leaf development of Durio zibethinus Murray (Bombacaceae) ↗</a></h3><p>Ogawa, K.; Furukawa, A.; Hagihara, A.; Abdullah, A. M.; Awang, M. (1995). <em>Journal of Plant Research</em>, 108, 511–515.</p><p class="finding">${t('Findings: already emerged leaves grew rapidly for about two weeks from the first measurement and were still light green when expansion stopped. Estimated mean leaf lifespans were 100 and 133 days for two groups.','研究结果：已露出的叶片在首次测量后约两周快速长大，停止变大时仍呈浅绿色。两组叶片的估计平均寿命分别为100天和133天。')}</p><p>${t('Limits: one 23-year-old tree in Selangor. The study did not time bud break to first opening or full hardening.','限制：研究对象是雪兰莪的一棵23年生榴莲树。研究没有测量从萌芽到首次展叶或完全硬化所需的时间。')}</p></div></article><article class="reference"><span class="ref-number">[2]</span><div><h3><a href="https://consensus.app/papers/vincent-leaf-life-span-plasticity-in-tropical-seedlings/w:3f7b5c01-47b6-46a1-b70d-3e49b6c9d7da/?utm_source=chatgpt" target="_blank" rel="noopener noreferrer">Leaf Life Span Plasticity in Tropical Seedlings Grown under Contrasting Light Regimes ↗</a></h3><p>Vincent, G. (2005 ${t('online; 2006 issue','在线发表；2006卷期')}). <em>Annals of Botany</em>, 97, 245–255.</p><p class="finding">${t('Findings: four tropical species, including durian, were grown under 100%, 45% and 12% sunlight and monitored for 18 months. Leaf lifespan generally increased under lower light.','研究结果：包括榴莲在内的四种热带树苗，在100%、45%和12%日照下生长，追踪18个月。总体上光照越弱，叶片寿命越长。')}</p><p>${t('Limits: seedlings rather than mature orchard trees. The 18-month monitoring period is not a reported durian leaf lifespan.','限制：研究对象为苗木，并非成年果园树。18个月是观察期，不是榴莲叶片寿命。')}</p></div></article><article class="reference"><span class="ref-number">[3]</span><div><h3><a href="https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2" target="_blank" rel="noopener noreferrer">The Effect of Shading and Leaf Flushing on the Ripening Pattern of Durians ↗</a></h3><p>Siriphanich, J.; Pakcharoen, A.; Mohpraman, K.; Tisarum, R. (2011). <em>J. Japan. Soc. Hort. Sci.</em>, 80, 365–371. ${t('Methods, p. 366.','研究方法，第366页。','Kaedah, hlm. 366.')}</p><p class="finding">${t("Three fruit-bearing, 15-year-old Mon Thong trees in Chanthaburi broke bud 72 days after full bloom and had a hardened canopy flush on day 114: 42 days apart.","泰国尖竹汶的3棵15年生、已挂果金枕榴莲，在盛花后第72天萌芽，第114天整批新叶硬化，相隔42天。")}</p><p>${t("A field observation in a fruit-ripening study, not a cultivar-wide average, a time to first leaf opening, or a threshold for flower induction.","这是果实成熟研究中的田间观察，不是品种平均值、首次展叶天数或催花门槛。")}</p></div></article>`;}
-function renderJournal(){const list=$('#flush-list');$('#empty').hidden=journals.length>0;list.innerHTML=journals.map(r=>{const observations=[...r.observations].sort((a,b)=>a.date.localeCompare(b.date));const latest=observations.at(-1);const hardened=observations.find(o=>o.stage==='mature');const interval=hardened?daysSince(r.tipDate,hardened.date):null;return `<article class="flush-card panel"><div class="flush-top"><div><h3>${escapeHTML(r.name)}</h3><div class="flush-meta">${escapeHTML(r.tipDate)}${r.location?' · '+escapeHTML(r.location):''}</div></div><span class="age">${daysSince(r.tipDate)} <small>${t('days','天')}</small></span></div><span class="flush-status">${t('Last recorded: ','最近记录：')}${stageName(latest?.stage||'tip')}</span>${interval===null?"":`<p class="small muted">${t(`First mature flush recorded ${interval} ${interval===1?"day":"days"} after tip emergence.`,`首次记录整批叶成熟：露尖后第 ${interval} 天。`,`Kelompok daun matang pertama direkodkan ${interval} hari selepas pucuk mula kelihatan.`)}</p>`}<ul class="observations">${observations.map(o=>`<li><time datetime="${o.date}">${o.date}</time><div><strong>${stageName(o.stage)}</strong>${o.note?'<p>'+escapeHTML(o.note)+'</p>':''}</div><button class="delete obs-delete" data-record="${escapeHTML(r.id)}" data-obs="${escapeHTML(o.id)}" aria-label="${t('Delete observation','删除观察')}">×</button></li>`).join('')}</ul><div class="flush-actions"><button class="quiet add-observation" data-id="${escapeHTML(r.id)}">${t('+ Add observation','+ 添加观察')}</button><button class="delete delete-flush" data-id="${escapeHTML(r.id)}">${t('Delete flush','删除本批记录')}</button></div></article>`;}).join('');}
-function setLanguage(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(el=>{el.innerHTML=(lang==='ms'?window.durianMalay.content:lang==='zh'?zh:en)[el.dataset.t]||en[el.dataset.t];});$('#language').value=lang;const languageName={en:'English',zh:'中文',ms:'Bahasa Melayu'}[lang];$('#language').setAttribute('aria-label',languageName);$('#language').title=languageName;document.title=t('Durian Leaf · Observe the flush','榴莲叶片 · 观察新梢','Durian Leaf · Perhatikan pucuk baharu');$('#close-dialog').setAttribute('aria-label',t('Close','关闭'));document.querySelector('header .brand').setAttribute('aria-label',t('Durian Leaf home','榴莲叶片主页'));$('#overview').setAttribute('aria-label',t('Overview','概览'));$('#install').setAttribute('aria-label',t('Install app','安装应用'));$('#tree').placeholder=t('e.g. Musang King · Tree 01','例如：猫山王 · 01号树');$('#location').placeholder=t('e.g. Selangor','例如：雪兰莪');$('#install').textContent=t('Install app','安装应用');renderStages();renderReferences();renderJournal();updateConnection();window.leafNavigation?.refresh(lang);}
-function updateConnection(){$('#connection').textContent=navigator.onLine?t('● Online','● 在线'):t('● Offline','● 离线');}
-$('#language').addEventListener('change',()=>{const currentStage=$('#obs-stage').value;lang=$('#language').value;try{localStorage.setItem('durianleaf-language',lang);}catch{}setLanguage();if(currentStage)$('#obs-stage').value=currentStage;});
-$('#tip-date').value=localDate();$('#tip-date').max=localDate();
-$('#flush-form').addEventListener('submit',event=>{event.preventDefault();const name=$('#tree').value.trim();const tipDate=$('#tip-date').value;if(!name||!isDate(tipDate)||tipDate>localDate()){toast(t('Enter a name and a valid tip date, today or earlier.','请填写名称及有效露尖日期（今天或之前）。'));return;}if(journals.length>=500){toast(t('Journal limit reached. Export a backup before removing old records.','日志已达上限，请备份后再删除旧记录。'));return;}const r={id:crypto.randomUUID(),name,tipDate,location:$('#location').value.trim(),observations:[{id:crypto.randomUUID(),date:tipDate,stage:'tip',note:''}]};if(persist([r,...journals])){$('#tree').value='';$('#location').value='';toast(t('Flush added. Your observation journey starts here.','已添加，开始观察记录。'));}});
-$('#flush-list').addEventListener('click',event=>{const add=event.target.closest('.add-observation');const del=event.target.closest('.delete-flush');const obsDel=event.target.closest('.obs-delete');if(add){activeId=add.dataset.id;const r=journals.find(r=>r.id===activeId);$('#obs-date').min=r.tipDate;$('#obs-date').max=localDate();$('#obs-date').value=localDate();$('#obs-stage').value='opening';$('#obs-note').value='';$('#observation-dialog').showModal();}if(del&&confirm(t('Delete this flush and all its observations? Export a backup first if needed.','删除本批新叶及全部观察记录？如有需要，请先导出备份。')))persist(journals.filter(r=>r.id!==del.dataset.id));if(obsDel&&confirm(t('Delete this observation?','删除这条观察记录？')))persist(journals.map(r=>r.id===obsDel.dataset.record?{...r,observations:r.observations.filter(o=>o.id!==obsDel.dataset.obs)}:r));});
-$('#close-dialog').addEventListener('click',()=>$('#observation-dialog').close());
-$('#observation-form').addEventListener('submit',event=>{event.preventDefault();const r=journals.find(r=>r.id===activeId);if(!r)return;const date=$('#obs-date').value;if(!isDate(date)||date<r.tipDate||date>localDate()){toast(t('Observation date must be between tip emergence and today.','观察日期须在露尖日期与今天之间。'));return;}if(r.observations.length>=2000){toast(t('Observation limit reached for this flush.','本批新叶观察记录已达上限。'));return;}const o={id:crypto.randomUUID(),date,stage:$('#obs-stage').value,note:$('#obs-note').value.trim()};if(persist(journals.map(x=>x.id===r.id?{...x,observations:[...x.observations,o]}:x))){$('#observation-dialog').close();toast(t('Observation saved.','已保存观察。'));}});
-$('#export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'Durian Leaf',version:1,exportedAt:new Date().toISOString(),journals},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`durianleaf-${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('#import').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>5_000_000)throw Error();const data=JSON.parse(await file.text());if(data.app!=='Durian Leaf'||data.version!==1||!validRecords(data.journals))throw Error();const existing=new Set(journals.map(r=>r.id));const fresh=data.journals.filter(r=>!existing.has(r.id));const next=[...fresh,...journals];if(!validRecords(next))throw Error();if(persist(next))toast(t(`Imported ${fresh.length} new flush records. Existing records kept.`,`已导入${fresh.length}条新记录，已有记录已保留。`,`${fresh.length} rekod kelompok daun baharu diimport. Rekod sedia ada dikekalkan.`));}catch{toast(t('Invalid backup. Choose a Durian Leaf JSON export (up to 5 MB).','备份无效，请选择本应用导出的JSON文件（最大5MB）。'));}finally{event.target.value='';}});
-window.addEventListener('online',updateConnection);window.addEventListener('offline',updateConnection);
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
-$('#install').hidden=window.matchMedia('(display-mode: standalone)').matches;
-$('#install').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}else{toast(t('Use your browser menu → Install app / Add to Home Screen. On iPhone: Share → Add to Home Screen.','浏览器菜单 → 安装应用 / 添加到主屏幕。iPhone：分享 → 添加到主屏幕。'));}});
-window.addEventListener('appinstalled',()=>{$('#install').hidden=true;});
-setLanguage();
-if(loadFailed)toast(t('Saved data could not be loaded. Import a backup, or export before making changes.','无法读取已存资料，请导入备份，或在修改前先导出。'));
-if('serviceWorker' in navigator){
- const wasControlled = !!navigator.serviceWorker.controller;
- let refreshing = false;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{
-  if(wasControlled && !refreshing){refreshing=true;location.reload();}
- });
- navigator.serviceWorker.register('./sw.js?v=8',{updateViaCache:'none'}).then(registration=>{
-  if(wasControlled) return registration.update();
- }).catch(()=>{
-  if(!navigator.serviceWorker.controller) toast(t('Offline setup unavailable. You can still use the online app.','暂时无法设置离线功能，仍可在线使用。'));
+/* Durian Leaf: stage key, orchard journal, tabs, language, text size, share box and updates.
+   Storage keys are unchanged from earlier versions, so existing journals and language choices carry over. */
+(() => {
+const D = window.DL;
+const $ = s => document.querySelector(s);
+const KEY = 'durianleaf-journal-v1', LANG_KEY = 'durianleaf-language', SIZE_KEY = 'durianleaf-textsize', TAB_KEY = 'durianleaf-tab';
+const APP_URL = 'https://stanleywoosweeleong.github.io/Durianleaf/';
+const LABELS = {zh:'中文', en:'EN', ms:'BM'};
+const stages = D.stages, allStages = [...D.stages, ...D.extraStages];
+const TABS = ['stages','orchard','flowering','sources'];
+const OLD_HASH = {overview:'stages', journal:'orchard', flowering:'flowering', evidence:'sources'};
+
+let lang = 'zh';
+try { const s = localStorage.getItem(LANG_KEY); if (['en','zh','ms'].includes(s)) lang = s; } catch {}
+const tx = key => { const e = D.str[key]; return e ? (e[lang] ?? e.en) : key; };
+const fill = (key, vars) => tx(key).replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+const pick = obj => obj[lang] ?? obj.en;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2,'0');
+function localDate(d = new Date()) { return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function isDate(v) { if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false; const d = new Date(v+'T00:00:00Z'); return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === v; }
+function addDays(v, n) { const d = new Date(v+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
+function daysSince(v, end = localDate()) { return Math.floor((Date.parse(end+'T00:00:00Z') - Date.parse(v+'T00:00:00Z')) / 86400000); }
+function showDate(v) {
+ const locale = lang === 'zh' ? 'zh-CN' : lang === 'ms' ? 'ms-MY' : 'en-GB';
+ try { return new Intl.DateTimeFormat(locale, {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'}).format(new Date(v+'T00:00:00Z')); } catch { return v; }
+}
+
+/* ---------- storage ---------- */
+function validRecords(v) {
+ const today = localDate();
+ return Array.isArray(v) && v.length <= 500 && v.every(r => r && typeof r.id === 'string' && r.id.length <= 100 && typeof r.name === 'string' && r.name.trim().length > 0 && r.name.length <= 80 && typeof r.location === 'string' && r.location.length <= 100 && isDate(r.tipDate) && r.tipDate <= today && Array.isArray(r.observations) && r.observations.length <= 2000 && r.observations.every(o => o && typeof o.id === 'string' && o.id.length <= 100 && isDate(o.date) && o.date >= r.tipDate && o.date <= today && allStages.some(s => s.id === o.stage) && typeof o.note === 'string' && o.note.length <= 1000)) && new Set(v.map(r => r.id)).size === v.length;
+}
+let journals = [], loadFailed = false;
+try { const raw = localStorage.getItem(KEY); if (raw) { const p = JSON.parse(raw); if (!validRecords(p)) throw Error(); journals = p; } } catch { loadFailed = true; }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('visible'); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('visible'), 5000); }
+function persist(next) {
+ try { localStorage.setItem(KEY, JSON.stringify(next)); journals = next; renderJournal(); return true; }
+ catch { toast(tx('couldNotSave')); return false; }
+}
+
+/* ---------- illustrations: a durian shoot at each stage ---------- */
+function leaf(x, y, len, ang, w, fill, vein) {
+ const L = len, W = w;
+ const body = `M0 0C${L*.18} ${-W*1.05} ${L*.62} ${-W} ${L} 0C${L*.62} ${W} ${L*.18} ${W*1.05} 0 0Z`;
+ const veins = [.28,.48,.68].map(f => `M${L*f} 0L${L*(f+.12)} ${-W*.62}M${L*f} 0L${L*(f+.12)} ${W*.62}`).join('');
+ return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="${body}" fill="${fill}"/><path d="M0 0L${L*.97} 0${veins}" stroke="${vein}" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
+}
+function stageArt(id) {
+ const twig = '<path d="M14 112Q34 88 52 70T78 30" stroke="#7b5b3c" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ // An older, already mature leaf lower on the twig, for comparison in every picture.
+ const old = leaf(36, 88, 46, 168, 11, '#2f5b3a', '#6f9a63');
+ let top = '';
+ if (id === 'tip') top = '<path d="M78 31C75 20 78 9 83 3C87 11 86 22 80 32Z" fill="#b98b4f" stroke="#8a6436" stroke-width="1"/><path d="M80 31C80 22 82 12 83 5" stroke="#e1c08a" stroke-width="1.2" fill="none"/>';
+ if (id === 'opening') top = leaf(78,31,20,-78,5,'#c9a45c','#8a6a3a') + leaf(78,31,17,-40,4.5,'#cfae68','#8a6a3a') + leaf(77,33,15,-128,4,'#c39a55','#8a6a3a') + '<path d="M78 31 80 20" stroke="#8a6436" stroke-width="2.5" stroke-linecap="round"/>';
+ if (id === 'expanded') top = leaf(78,32,40,62,10,'#bed27e','#8ea65a') + leaf(76,35,38,112,9.5,'#c4d684','#8ea65a') + leaf(79,30,34,28,9,'#b8cf78','#8ea65a') + '<path d="M78 31 81 22" stroke="#7b5b3c" stroke-width="3" stroke-linecap="round"/>';
+ if (id === 'hardened') top = leaf(78,32,42,22,10.5,'#6f9a55','#a9c78f') + leaf(76,35,40,150,10,'#77a05b','#a9c78f') + leaf(79,30,36,-22,9.5,'#6a9551','#a9c78f') + '<path d="M78 31 81 21" stroke="#7b5b3c" stroke-width="3" stroke-linecap="round"/>';
+ if (id === 'mature') top = leaf(78,32,44,6,11,'#2f5b3a','#6f9a63') + leaf(76,35,42,168,10.5,'#34613f','#6f9a63') + leaf(79,30,38,-40,10,'#2c5637','#6f9a63') + '<path d="M78 31C77 25 79 20 81 17C83 21 82 26 80 31Z" fill="#7b5b3c"/>';
+ return `<svg class="stage-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect width="120" height="120" rx="14" fill="#f3efe1"/>${twig}${old}${top}</svg>`;
+}
+
+/* ---------- static text ---------- */
+function applyText() {
+ document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+ document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = tx(el.dataset.t); });
+ document.querySelectorAll('[data-aria]').forEach(el => { const v = tx(el.dataset.aria); el.setAttribute('aria-label', v); el.title = v; });
+ $('#langLabel').textContent = LABELS[lang];
+ document.title = tx('docTitle');
+ showSize();
+}
+
+/* ---------- Leaf stages tab ---------- */
+let chosenStage = null;
+function renderStages() {
+ $('#stage-cards').innerHTML = stages.map((s, i) => {
+  const open = chosenStage === s.id, nxt = stages[i+1];
+  return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
+   + `<div class="stage-next" id="next-${s.id}"${open ? '' : ' hidden'}><b>${tx('doNow')}</b><p>${esc(pick(s.next))}</p>${nxt ? `<p class="next-stage">${tx('nextStage')}<strong>${esc(pick(nxt.name))}</strong></p>` : ''}</div>`
+   + `<div class="stage-foot"><span class="badge">${tx(s.measured ? 'measured' : 'milestone')}</span><p class="timing">${esc(pick(s.timing))}</p></div></div>`;
+ }).join('') + (chosenStage ? '' : `<p class="pick-first">${tx('pickFirst')}</p>`);
+}
+$('#stage-cards').addEventListener('click', e => {
+ const b = e.target.closest('.stage-pick'); if (!b) return;
+ chosenStage = chosenStage === b.dataset.stage ? null : b.dataset.stage;
+ renderStages();
+ const again = $(`.stage-pick[data-stage="${b.dataset.stage}"]`); if (again) again.focus({preventScroll:true});
+});
+
+/* ---------- Sources tab ---------- */
+function renderReferences() {
+ const ref = (n, url, title, cite, a, b) => `<article class="reference panel"><span class="ref-number">[${n}]</span><div><h3 translate="no">${title}</h3><p class="cite">${cite}</p><p>${tx(a)}</p><p>${tx(b)}</p><a class="ref-link" href="${url}" target="_blank" rel="noopener noreferrer">${tx('readPaper')} ↗</a></div></article>`;
+ $('#references').innerHTML =
+  ref(1, 'https://doi.org/10.1007/BF02344241', 'Morphological and phenological characteristics of leaf development of <i>Durio zibethinus</i> Murray (Bombacaceae)', 'Ogawa, K.; Furukawa, A.; Hagihara, A.; Abdullah, A. M.; Awang, M. (1995). <em>Journal of Plant Research</em> 108: 511–515.', 'refFindings1', 'refLimits1') +
+  ref(2, 'https://doi.org/10.1093/aob/mcj023', 'Leaf Life Span Plasticity in Tropical Seedlings Grown under Contrasting Light Regimes', 'Vincent, G. (2006). <em>Annals of Botany</em> 97(2): 245–255.', 'refFindings2', 'refLimits2') +
+  ref(3, 'https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2', 'The Effect of Shading and Leaf Flushing on the Ripening Pattern of Durians', `Siriphanich, J.; Pakcharoen, A.; Mohpraman, K.; Tisarum, R. (2011). <em>J. Japan. Soc. Hort. Sci.</em> 80: 365–371. ${tx('refMethods3')}`, 'refFindings3', 'refLimits3');
+}
+
+/* ---------- My orchard tab ---------- */
+const stageName = id => { const s = allStages.find(s => s.id === id); return s ? pick(s.name) : id; };
+let openForm = null; // id of the flush whose observation form is open
+let draft = {stage:'opening', date:'', note:''};
+
+function nextLook(r) {
+ const obs = [...r.observations].sort((a,b) => a.date.localeCompare(b.date));
+ const latest = obs.at(-1);
+ if (obs.some(o => ['flower-buds','flowering','fruit-set'].includes(o.stage))) return '';
+ const idx = Math.max(0, ...obs.map(o => stages.findIndex(s => s.id === o.stage)));
+ if (idx >= stages.length-1) return `<p class="look look-done">${tx('lookMature')}</p>`;
+ const due = addDays(latest ? latest.date : r.tipDate, 4), next = pick(stages[idx+1].name);
+ return due <= localDate()
+  ? `<p class="look look-due">${fill('lookToday', {next:esc(next)})}</p>`
+  : `<p class="look">${fill('lookBy', {date:showDate(due), next:esc(next)})}</p>`;
+}
+function obsForm(r) {
+ const choices = allStages.map(s => `<button type="button" class="choice" data-choice="${s.id}" aria-pressed="${draft.stage === s.id}">${esc(pick(s.name))}</button>`).join('');
+ return `<form class="obs-form" data-record="${esc(r.id)}" novalidate><h4>${tx('addObservation')}</h4><label for="obs-date">${tx('date')}</label><input type="date" id="obs-date" required min="${r.tipDate}" max="${localDate()}" value="${esc(draft.date)}"><span class="field-title" id="obs-stage-title">${tx('whatSee')}</span><div class="choices" role="group" aria-labelledby="obs-stage-title">${choices}</div><label for="obs-note">${tx('noteLabel')}</label><textarea id="obs-note" rows="3" maxlength="1000">${esc(draft.note)}</textarea><div class="form-actions"><button type="submit" class="primary">${tx('saveObservation')}</button><button type="button" class="btn-sec obs-cancel">${tx('cancel')}</button></div></form>`;
+}
+function renderJournal() {
+ $('#empty').hidden = journals.length > 0;
+ $('#flush-list').innerHTML = journals.map(r => {
+  const obs = [...r.observations].sort((a,b) => a.date.localeCompare(b.date));
+  const latest = obs.at(-1);
+  const mature = obs.find(o => o.stage === 'mature');
+  const interval = mature ? daysSince(r.tipDate, mature.date) : null;
+  return `<article class="flush-card panel"><div class="flush-top"><div><h3>${esc(r.name)}</h3><p class="flush-meta">${showDate(r.tipDate)}${r.location ? ' · ' + esc(r.location) : ''}</p></div><span class="age">${daysSince(r.tipDate)}<small>${tx('days')}</small></span></div>`
+   + `<p class="flush-status">${tx('lastRecorded')}<strong>${esc(stageName(latest?.stage || 'tip'))}</strong></p>${nextLook(r)}`
+   + (interval === null ? '' : `<p class="help">${fill('matureInterval', {n:interval})}</p>`)
+   + `<ul class="observations">${obs.map(o => `<li><time datetime="${o.date}">${showDate(o.date)}</time><div><strong>${esc(stageName(o.stage))}</strong>${o.note ? '<p>' + esc(o.note) + '</p>' : ''}</div><button type="button" class="delete obs-delete" data-record="${esc(r.id)}" data-obs="${esc(o.id)}" aria-label="${tx('deleteObs')}" title="${tx('deleteObs')}">×</button></li>`).join('')}</ul>`
+   + (openForm === r.id ? obsForm(r) : `<div class="flush-actions"><button type="button" class="primary add-observation" data-id="${esc(r.id)}">+ ${tx('addObservation')}</button><button type="button" class="delete-flush" data-id="${esc(r.id)}">${tx('deleteFlush')}</button></div>`)
+   + `</article>`;
+ }).join('');
+}
+function readDraft() {
+ if (!$('.obs-form')) return;
+ draft.date = $('#obs-date').value; draft.note = $('#obs-note').value;
+}
+$('#flush-list').addEventListener('click', e => {
+ const add = e.target.closest('.add-observation'), del = e.target.closest('.delete-flush'), obsDel = e.target.closest('.obs-delete'), choice = e.target.closest('[data-choice]'), cancel = e.target.closest('.obs-cancel');
+ if (add) {
+  openForm = add.dataset.id;
+  const r = journals.find(r => r.id === openForm);
+  const idx = Math.max(0, ...r.observations.map(o => stages.findIndex(s => s.id === o.stage)));
+  draft = {stage: stages[Math.min(idx+1, stages.length-1)].id, date: localDate(), note: ''};
+  renderJournal(); const d = $('#obs-date'); if (d) d.focus();
+ }
+ if (choice) { readDraft(); draft.stage = choice.dataset.choice; document.querySelectorAll('.obs-form [data-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choice === draft.stage))); }
+ if (cancel) { openForm = null; renderJournal(); }
+ if (del && confirm(tx('confirmDeleteFlush'))) { if (openForm === del.dataset.id) openForm = null; persist(journals.filter(r => r.id !== del.dataset.id)); }
+ if (obsDel && confirm(tx('confirmDeleteObs'))) { readDraft(); persist(journals.map(r => r.id === obsDel.dataset.record ? {...r, observations: r.observations.filter(o => o.id !== obsDel.dataset.obs)} : r)); }
+});
+$('#flush-list').addEventListener('submit', e => {
+ e.preventDefault();
+ const f = e.target.closest('.obs-form'); if (!f) return;
+ readDraft();
+ const r = journals.find(r => r.id === f.dataset.record); if (!r) return;
+ if (!isDate(draft.date) || draft.date < r.tipDate || draft.date > localDate()) { toast(tx('badObsDate')); return; }
+ if (r.observations.length >= 2000) { toast(tx('obsFull')); return; }
+ const o = {id: uid(), date: draft.date, stage: draft.stage, note: draft.note.trim()};
+ openForm = null;
+ if (persist(journals.map(x => x.id === r.id ? {...x, observations: [...x.observations, o]} : x))) toast(tx('obsSaved'));
+ else { openForm = r.id; renderJournal(); }
+});
+$('#tip-date').value = localDate(); $('#tip-date').max = localDate();
+$('#flush-form').addEventListener('submit', e => {
+ e.preventDefault();
+ const name = $('#tree').value.trim(), tipDate = $('#tip-date').value;
+ if (!name || !isDate(tipDate) || tipDate > localDate()) { toast(tx('badTip')); return; }
+ if (journals.length >= 500) { toast(tx('journalFull')); return; }
+ const r = {id: uid(), name, tipDate, location: $('#location').value.trim(), observations: [{id: uid(), date: tipDate, stage: 'tip', note: ''}]};
+ if (persist([r, ...journals])) { $('#tree').value = ''; $('#location').value = ''; toast(tx('flushAdded')); }
+});
+$('#export').addEventListener('click', () => {
+ const blob = new Blob([JSON.stringify({app:'Durian Leaf', version:1, exportedAt:new Date().toISOString(), journals}, null, 2)], {type:'application/json'});
+ const url = URL.createObjectURL(blob), a = document.createElement('a');
+ a.href = url; a.download = `durianleaf-${localDate()}.json`; document.body.append(a); a.click(); a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('#import').addEventListener('change', async e => {
+ const file = e.target.files[0]; if (!file) return;
+ try {
+  if (file.size > 5_000_000) throw Error();
+  const data = JSON.parse(await file.text());
+  if (data.app !== 'Durian Leaf' || data.version !== 1 || !validRecords(data.journals)) throw Error();
+  const existing = new Set(journals.map(r => r.id));
+  const fresh = data.journals.filter(r => !existing.has(r.id));
+  const next = [...fresh, ...journals];
+  if (!validRecords(next)) throw Error();
+  if (persist(next)) toast(fill('imported', {n: fresh.length}));
+ } catch { toast(tx('badBackup')); } finally { e.target.value = ''; }
+});
+
+/* ---------- tabs ---------- */
+const tabButtons = [...document.querySelectorAll('.tabbar [data-tab]')];
+const panels = [...document.querySelectorAll('main [data-tab]')];
+const tabFrom = v => { v = String(v || '').replace(/^#/, ''); v = OLD_HASH[v] || v; return TABS.includes(v) ? v : null; };
+let currentTab = null;
+function showTab(tab, {push = false} = {}) {
+ tab = tabFrom(tab) || 'stages';
+ panels.forEach(p => { p.hidden = p.dataset.tab !== tab; });
+ tabButtons.forEach(b => { const on = b.dataset.tab === tab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; b.classList.toggle('active', on); });
+ try { localStorage.setItem(TAB_KEY, tab); } catch {}
+ if (push && location.hash !== '#' + tab) history.pushState({tab}, '', '#' + tab);
+ if (currentTab && currentTab !== tab) window.scrollTo(0, 0);
+ currentTab = tab;
+}
+tabButtons.forEach((b, i) => {
+ b.addEventListener('click', () => showTab(b.dataset.tab, {push: true}));
+ b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabButtons[(i + d + tabButtons.length) % tabButtons.length]; n.focus(); showTab(n.dataset.tab, {push: true}); });
+});
+window.addEventListener('popstate', () => showTab(tabFrom(location.hash) || 'stages'));
+window.addEventListener('hashchange', () => { const t = tabFrom(location.hash); if (t && t !== currentTab) showTab(t); });
+
+/* ---------- language: full-screen picker on first launch and from the header button ---------- */
+function render() { readDraft(); applyText(); renderStages(); renderReferences(); renderJournal(); }
+const langpick = $('#langpick');
+const behind = () => document.querySelectorAll('body>header,body>nav,body>main,body>footer');
+function showPicker(on) {
+ langpick.hidden = !on;
+ document.documentElement.classList.toggle('picking', on);
+ behind().forEach(n => { n.inert = on; });
+ if (on) setTimeout(() => (langpick.querySelector(`[data-lang="${lang}"]`) || langpick).focus(), 30);
+}
+langpick.addEventListener('click', e => {
+ const b = e.target.closest('[data-lang]'); if (!b) return;
+ lang = b.dataset.lang;
+ try { localStorage.setItem(LANG_KEY, lang); } catch {}
+ render(); showPicker(false); window.scrollTo(0, 0);
+});
+$('#langBtn').addEventListener('click', () => showPicker(true));
+document.addEventListener('keydown', e => { if (e.key !== 'Escape' || langpick.hidden) return; let saved = null; try { saved = localStorage.getItem(LANG_KEY); } catch {} if (saved) showPicker(false); });
+
+/* ---------- Aa text size (three steps, remembered) ---------- */
+function showSize() {
+ const z = Number(document.documentElement.dataset.textsize || 0), b = $('#sizeBtn');
+ b.setAttribute('aria-label', tx('size' + z)); b.title = tx('size' + z); b.dataset.level = String(z);
+}
+$('#sizeBtn').addEventListener('click', () => {
+ const z = (Number(document.documentElement.dataset.textsize || 0) + 1) % 3;
+ if (z) document.documentElement.dataset.textsize = String(z); else delete document.documentElement.dataset.textsize;
+ try { if (z) localStorage.setItem(SIZE_KEY, String(z)); else localStorage.removeItem(SIZE_KEY); } catch {}
+ showSize();
+});
+
+/* ---------- share box (the QR code is drawn in index.html, so it works offline) ---------- */
+const dlg = $('#shareDlg'), status = $('#shareStatus');
+let back = null, installPrompt = null;
+const say = (msg, err) => { status.classList.toggle('error', !!err); status.textContent = msg; };
+function openShare() {
+ back = document.activeElement;
+ $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(tx('shareMsg') + ' ' + APP_URL);
+ let native = false; try { native = !!navigator.share && window.top === window; } catch {}
+ $('#shareMore').hidden = !native;
+ let standalone = false; try { standalone = matchMedia('(display-mode: standalone)').matches; } catch {}
+ $('#install').hidden = standalone;
+ say('');
+ behind().forEach(n => { n.inert = true; });
+ dlg.hidden = false;
+ setTimeout(() => $('#shareClose').focus(), 30);
+}
+function closeShare() { dlg.hidden = true; behind().forEach(n => { n.inert = false; }); if (back && back.focus) back.focus(); }
+$('#shareBtn').addEventListener('click', openShare);
+$('#shareClose').addEventListener('click', closeShare);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeShare(); });
+$('#shareCopy').addEventListener('click', () => {
+ const el = $('#shareUrl');
+ const fallback = () => { el.focus(); const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); let ok = false; try { ok = document.execCommand('copy'); } catch {} say(ok ? tx('copied') : tx('copyFail'), !ok); };
+ try { navigator.clipboard.writeText(APP_URL).then(() => say(tx('copied')), fallback); } catch { fallback(); }
+});
+$('#shareMore').addEventListener('click', () => { navigator.share({title: tx('appName'), text: tx('shareMsg'), url: APP_URL}).catch(() => {}); });
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; });
+$('#install').addEventListener('click', async () => {
+ if (installPrompt) { await installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; }
+ else say(tx('installHelp'));
+});
+window.addEventListener('appinstalled', () => { $('#install').hidden = true; });
+
+/* ---------- start ---------- */
+let savedTab = null; try { savedTab = localStorage.getItem(TAB_KEY); } catch {}
+const startTab = tabFrom(location.hash) || tabFrom(savedTab) || 'stages';
+if (location.hash && location.hash !== '#' + startTab && tabFrom(location.hash)) history.replaceState(null, '', '#' + startTab);
+render();
+showTab(startTab);
+if (!langpick.hidden) showPicker(true);
+if (loadFailed) toast(tx('loadFailed'));
+
+/* ---------- updates: fresh files on every open, then a one-tap reload ---------- */
+if ('serviceWorker' in navigator) {
+ const hadController = !!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => { if (!navigator.serviceWorker.controller) toast(tx('offlineSetup')); });
+ navigator.serviceWorker.addEventListener('controllerchange', () => {
+  if (!hadController || $('#updateToast')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'updateToast'; b.className = 'update-toast'; b.textContent = tx('updateReady');
+  b.addEventListener('click', () => location.reload()); document.body.append(b);
  });
 }
+window.durianLeaf = {render, showTab, get lang() { return lang; }};
+})();
