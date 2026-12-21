@@ -276,3 +276,49 @@ html.picking,html.picking body{overflow:hidden}
  .evidence-summary>div{padding:14px}
  .stat{font-size:1.9rem}
 }
+/* Day boxes: on desktop they read as one line ("label: value (estimate)"). */
+.stage-days{display:contents}
+.sd-label,.sd-value,.sd-tag{display:inline}
+.ref-toggle{display:none}
+footer p,.intro,.help,.lead,.note p,.stage-desc{text-wrap:pretty}
+footer p{text-wrap:balance}
+.share-url{font-size:.85rem}
+
+/* Phones */
+@media(max-width:759px){
+ /* stage list sits straight on the page, no box inside a box */
+ #panel-stages>.panel{background:transparent;border:0;box-shadow:none;padding:4px 0 0}
+ #panel-stages>.panel>h2,#panel-stages>.panel>p{padding:0 4px}
+ .hero{padding-top:4px}
+ .botanical svg{max-width:56px}
+ .hero{align-items:center}
+ .hero .eyebrow{margin:0}
+ /* the two day boxes side by side, label on top, value large */
+ .stage-days{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .sd-in{display:contents}
+ .stage-days .stage-day{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label tag" "value value";align-content:start;column-gap:6px;width:auto;margin:0;padding:7px 10px 8px;border-radius:9px;line-height:1.3}
+ .sd-label{grid-area:label;display:block;font-size:.875rem;font-weight:650}
+ .sd-colon{display:none}
+ .sd-value{grid-area:value;display:block;font-size:1.0625rem;font-weight:800;margin-top:2px}
+ .sd-tag{grid-area:tag;justify-self:end;align-self:center;font-size:.8125rem;font-weight:750;padding:0 6px;border-radius:5px;background:#f0d9a8;color:#5c3f08;white-space:nowrap}
+ .sd-p{display:none}
+ .stage-card{border-radius:14px}
+ .stage-pick{padding:12px 12px 10px}
+ .stage-num{width:28px;height:28px;font-size:.9375rem}
+ .stage-name{font-size:1.25rem}
+ /* the clock note: mark beside the title, text full width */
+ .note{display:block;padding:14px 16px}
+ .note .note-mark{float:left;width:26px;height:26px;margin:1px 10px 0 0;font-size:.95rem}
+ .note strong{display:block;line-height:1.5}
+ .note p{clear:left;margin-top:8px;font-size:1rem}
+ /* sources: title and citation shown, the rest behind a tap */
+ .reference{padding:14px}
+ .reference .ref-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;margin-top:6px;padding:8px 0 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--green2);font-size:1rem;font-weight:700;text-align:left}
+ .reference .ref-toggle::after{content:"";width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0}
+ .reference.open .ref-toggle::after{transform:rotate(-135deg);margin-top:4px}
+ .reference .ref-body{display:none}
+ .reference.open .ref-body{display:block}
+ .reference .cite{margin-bottom:0}
+ footer{padding:20px 18px calc(20px + env(safe-area-inset-bottom));font-size:1rem}
+}
+@media(max-width:759px){.wb-link{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere}}
