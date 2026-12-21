@@ -1,5 +1,5 @@
-const CACHE = 'durianleaf-v7';
-const SHELL = ['./', './index.html', './style.css?v=6', './app.js?v=7', './i18n-ms.js?v=6', './navigation.js?v=6', './manifest.webmanifest', './icons/leaf.svg', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'durianleaf-v8';
+const SHELL = ['./', './index.html', './style.css?v=8', './app.js?v=8', './i18n-ms.js?v=6', './navigation.js?v=6', './manifest.webmanifest', './icons/leaf.svg', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(path => new Request(path, {cache: 'reload'})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('durianleaf-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
