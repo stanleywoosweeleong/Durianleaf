@@ -79,9 +79,9 @@ let chosenStage = null;
 function renderStages() {
  $('#stage-cards').innerHTML = stages.map((s, i) => {
   const open = chosenStage === s.id, nxt = stages[i+1];
-  return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
+  return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-day${s.measured ? ' sourced' : ''}">${esc(pick(s.day))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
    + `<div class="stage-next" id="next-${s.id}"${open ? '' : ' hidden'}><b>${tx('doNow')}</b><p>${esc(pick(s.next))}</p>${nxt ? `<p class="next-stage">${tx('nextStage')}<strong>${esc(pick(nxt.name))}</strong></p>` : ''}</div>`
-   + `<div class="stage-foot"><span class="badge">${tx(s.measured ? 'measured' : 'milestone')}</span><p class="timing">${esc(pick(s.timing))}</p></div></div>`;
+   + `<div class="stage-foot"><p class="timing"><b>${tx('dayCount')}:</b> ${esc(pick(s.timing))}</p></div></div>`;
  }).join('') + (chosenStage ? '' : `<p class="pick-first">${tx('pickFirst')}</p>`);
 }
 $('#stage-cards').addEventListener('click', e => {
@@ -161,7 +161,8 @@ function renderReferences() {
   ref(3, 'https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2', 'The Effect of Shading and Leaf Flushing on the Ripening Pattern of Durians', `Siriphanich, J.; Pakcharoen, A.; Mohpraman, K.; Tisarum, R. (2011). <em>J. Japan. Soc. Hort. Sci.</em> 80: 365–371. ${tx('refMethods3')}`, 'refFindings3', 'refLimits3') +
   ref(4, 'https://doi.org/10.6090/jarq.58.121', 'Effects of Paclobutrazol Application and Soil Mulching on Flower Induction and Physiological Conditions in Durian Trees (<i>Durio zibethinus</i> Murr.)', 'Kozai, N.; Higuchi, H.; Ogata, T.; Kondo, T.; Ugawa, S.; Yonemoto, Y. (2024). <em>JARQ</em> 58(2): 121–128.', 'refFindings4', 'refLimits4') +
   ref(5, 'https://doi.org/10.1007/s00484-024-02819-x', 'Dry spells trigger durian flowering in aseasonal tropics', 'Eguchi, A.; Hassan, N.; Numata, S. (2025). <em>International Journal of Biometeorology</em> 69(2): 403–409.', 'refFindings5', 'refLimits5') +
-  ref(6, 'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf', 'Durian for Hawai‘i', 'Love, K.; Gasik, L.; Paull, R. E. (2019). University of Hawai‘i at Mānoa, CTAHR, Fruit, Nut, and Beverage Crops F_N-53, p. 12.', 'refFindings6', 'refLimits6');
+  ref(6, 'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf', 'Durian for Hawai‘i', 'Love, K.; Gasik, L.; Paull, R. E. (2019). University of Hawai‘i at Mānoa, CTAHR, Fruit, Nut, and Beverage Crops F_N-53, p. 12.', 'refFindings6', 'refLimits6') +
+  ref(7, 'https://thaifarmer.lib.ku.ac.th/question/6260bc986ba4095e4179cff7', 'Grower question: durian leaves dropping after harvest, how to get new shoots (answer in Thai)', 'Plant Health Clinic, Kasetsart University, Kamphaeng Saen campus. Answer on the KU Thai Farmer question service.', 'refFindings7', 'refLimits7');
 }
 
 /* ---------- My orchard tab ---------- */
@@ -194,6 +195,7 @@ function renderJournal() {
   return `<article class="flush-card panel"><div class="flush-top"><div><h3>${esc(r.name)}</h3><p class="flush-meta">${showDate(r.tipDate)}${r.location ? ' · ' + esc(r.location) : ''}</p></div><span class="age">${daysSince(r.tipDate)}<small>${tx('days')}</small></span></div>`
    + `<p class="flush-status">${tx('lastRecorded')}<strong>${esc(stageName(latest?.stage || 'tip'))}</strong></p>${nextLook(r)}`
    + (interval === null ? '' : `<p class="help">${fill('matureInterval', {n:interval})}</p>`)
+   + (mature || obs.some(o => ['flower-buds','flowering','fruit-set'].includes(o.stage)) ? '' : `<p class="help">${fill('matureWindow', {a: showDate(addDays(r.tipDate, 45)), b: showDate(addDays(r.tipDate, 60))})}</p>`)
    + `<ul class="observations">${obs.map(o => `<li><time datetime="${o.date}">${showDate(o.date)}</time><div><strong>${esc(stageName(o.stage))}</strong>${o.note ? '<p>' + esc(o.note) + '</p>' : ''}</div><button type="button" class="delete obs-delete" data-record="${esc(r.id)}" data-obs="${esc(o.id)}" aria-label="${tx('deleteObs')}" title="${tx('deleteObs')}">×</button></li>`).join('')}</ul>`
    + (openForm === r.id ? obsForm(r) : `<div class="flush-actions"><button type="button" class="primary add-observation" data-id="${esc(r.id)}">+ ${tx('addObservation')}</button><button type="button" class="delete-flush" data-id="${esc(r.id)}">${tx('deleteFlush')}</button></div>`)
    + `</article>`;

@@ -39,5 +39,8 @@ Storage keys are unchanged from earlier versions (`durianleaf-journal-v1`, `duri
 4. Kozai N et al. (2024). Effects of paclobutrazol application and soil mulching on flower induction and physiological conditions in durian trees. *JARQ* 58(2): 121–128. https://doi.org/10.6090/jarq.58.121
 5. Eguchi A, Hassan N, Numata S (2025). Dry spells trigger durian flowering in aseasonal tropics. *Int J Biometeorol* 69(2): 403–409. https://doi.org/10.1007/s00484-024-02819-x
 6. Love K, Gasik L, Paull RE (2019). Durian for Hawai‘i. UH CTAHR F_N-53. https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf
+7. Plant Health Clinic, Kasetsart University, Kamphaeng Saen. Answer on the KU Thai Farmer service: a flush is fully mature at about 45–60 days old. https://thaifarmer.lib.ku.ac.th/question/6260bc986ba4095e4179cff7
+
+Day counts from stage 1 shown on the stage cards: tip day 0; opening and full expansion no sourced count; hardened flush about day 42 [3]; fully mature about day 45–60 [7].
 
 The flowering check only says when to watch; it does not prescribe flower-induction treatments.

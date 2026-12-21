@@ -26,7 +26,7 @@ for (const [k, v] of Object.entries(D.str)) {
   if (v.en.length > 12) { assert.notEqual(v.zh, v.en, `${k} zh is English`); assert.notEqual(v.ms, v.en, `${k} ms is English`); }
   assert.ok(!/应用|\bapp\b/i.test(v.zh), `${k}: use 软件 in Chinese`);
 }
-for (const s of [...D.stages, ...D.extraStages]) for (const f of ['name', 'desc', 'timing', 'next']) if (s[f]) for (const l of ['en', 'zh', 'ms']) assert.ok(s[f][l], `${s.id}.${f} missing ${l}`);
+for (const s of [...D.stages, ...D.extraStages]) for (const f of ['name', 'desc', 'timing', 'next', 'day']) if (s[f]) for (const l of ['en', 'zh', 'ms']) assert.ok(s[f][l], `${s.id}.${f} missing ${l}`);
 
 // First launch: picker shown; app behind it is inert.
 let w = boot();
@@ -60,6 +60,8 @@ $('#tip-date').value = `${tip.getFullYear()}-${pad(tip.getMonth() + 1)}-${pad(ti
 $('#flush-form').dispatchEvent(new w.Event('submit', {cancelable: true}));
 assert.equal($$('.flush-card').length, 1);
 assert.match($('.look').textContent, /Masa untuk lihat semula hari ini/);
+assert.match($('.flush-card').textContent, /Dijangka matang sepenuhnya/);
+assert.match($('.stage-day.sourced').textContent, /Kira-kira hari 42/);
 $('.add-observation').click();
 assert.ok($('.obs-form'));
 assert.equal($('[data-choice][aria-pressed="true"]').dataset.choice, 'opening');
@@ -90,7 +92,7 @@ assert.equal($$('.flush-card').length, 1);
 assert.equal($$('.observations li').length, 2);
 // Sources: three references with DOI or publisher links, no tracking links.
 $('#tab-sources').click();
-assert.equal($$('.reference').length, 6);
+assert.equal($$('.reference').length, 7);
 assert.ok(!$$('a').some(a => /utm_|consensus\.app/.test(a.href)));
 // Aa cycles three sizes and is remembered.
 $('#sizeBtn').click(); assert.equal(w.document.documentElement.dataset.textsize, '1'); assert.equal(w.localStorage.getItem('durianleaf-textsize'), '1');
@@ -117,7 +119,7 @@ tap('shoots', 'yes'); assert.match($('#fc-result').textContent, /still pushing n
 tap('stage', 'expanded'); assert.match($('#fc-result').textContent, /still young/);
 tap('buds', 'yes'); assert.equal($('#fc-result').dataset.tone, 'buds');
 assert.equal($$('[data-fc="weather"] svg').length, 3);
-assert.equal($$('#references .reference').length, 6);
+assert.equal($$('#references .reference').length, 7);
 for (const l of ['zh', 'ms']) { $('#langBtn').click(); $('#langpick [data-lang="' + l + '"]').click(); assert.ok(!/Leaves are|Flower buds are/.test($('#fc-result').textContent), l); assert.equal($('[data-fc="buds"][aria-pressed="true"]').dataset.v, 'yes'); }
 $('#langBtn').click(); $('#langpick [data-lang="en"]').click();
 // Delete the observation and the flush.
