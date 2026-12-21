@@ -26,7 +26,7 @@ for (const [k, v] of Object.entries(D.str)) {
   if (v.en.length > 12) { assert.notEqual(v.zh, v.en, `${k} zh is English`); assert.notEqual(v.ms, v.en, `${k} ms is English`); }
   assert.ok(!/应用|\bapp\b/i.test(v.zh), `${k}: use 软件 in Chinese`);
 }
-for (const s of [...D.stages, ...D.extraStages]) for (const f of ['name', 'desc', 'timing', 'next', 'day']) if (s[f]) for (const l of ['en', 'zh', 'ms']) assert.ok(s[f][l], `${s.id}.${f} missing ${l}`);
+for (const s of [...D.stages, ...D.extraStages]) for (const f of ['name', 'desc', 'timing', 'next', 'day', 'lasts', 'lastsText']) if (s[f]) for (const l of ['en', 'zh', 'ms']) assert.ok(s[f][l], `${s.id}.${f} missing ${l}`);
 
 // First launch: picker shown; app behind it is inert.
 let w = boot();
@@ -61,7 +61,8 @@ $('#flush-form').dispatchEvent(new w.Event('submit', {cancelable: true}));
 assert.equal($$('.flush-card').length, 1);
 assert.match($('.look').textContent, /Masa untuk lihat semula hari ini/);
 assert.match($('.flush-card').textContent, /Dijangka matang sepenuhnya/);
-assert.match($('.stage-day.sourced').textContent, /Kira-kira hari 42/);
+assert.ok($$('.stage-day.sourced').some(e => /Kira-kira hari 42/.test(e.textContent)));
+assert.ok($$('.stage-day.sourced').some(e => /Kira-kira 2 minggu/.test(e.textContent)));
 $('.add-observation').click();
 assert.ok($('.obs-form'));
 assert.equal($('[data-choice][aria-pressed="true"]').dataset.choice, 'opening');

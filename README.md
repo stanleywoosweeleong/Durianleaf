@@ -41,6 +41,6 @@ Storage keys are unchanged from earlier versions (`durianleaf-journal-v1`, `duri
 6. Love K, Gasik L, Paull RE (2019). Durian for Hawai‘i. UH CTAHR F_N-53. https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf
 7. Plant Health Clinic, Kasetsart University, Kamphaeng Saen. Answer on the KU Thai Farmer service: a flush is fully mature at about 45–60 days old. https://thaifarmer.lib.ku.ac.th/question/6260bc986ba4095e4179cff7
 
-Day counts from stage 1 shown on the stage cards: tip day 0; opening and full expansion no sourced count; hardened flush about day 42 [3]; fully mature about day 45–60 [7].
+Stage cards show how long each stage lasts and the day from stage 1, only where a source gives it. Lasts: full expansion about 2 weeks [1]; mature leaves live about 100–133 days from emergence [1]; tip, opening and hardening have no sourced length. From stage 1: tip day 0; hardened flush about day 42 [3]; fully mature about day 45–60 [7]; opening and full expansion have no sourced count.
 
 The flowering check only says when to watch; it does not prescribe flower-induction treatments.
