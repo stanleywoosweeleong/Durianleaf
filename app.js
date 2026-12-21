@@ -70,6 +70,7 @@ function applyText() {
  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = tx(el.dataset.t); });
  document.querySelectorAll('[data-aria]').forEach(el => { const v = tx(el.dataset.aria); el.setAttribute('aria-label', v); el.title = v; });
  $('#langLabel').textContent = LABELS[lang];
+ { const u = document.getElementById('updateToast'); if (u) u.textContent = tx('updateReady'); }
  document.title = tx('docTitle');
  showSize();
 }
