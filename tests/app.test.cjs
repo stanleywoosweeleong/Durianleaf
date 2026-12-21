@@ -90,7 +90,7 @@ assert.equal($$('.flush-card').length, 1);
 assert.equal($$('.observations li').length, 2);
 // Sources: three references with DOI or publisher links, no tracking links.
 $('#tab-sources').click();
-assert.equal($$('.reference').length, 3);
+assert.equal($$('.reference').length, 6);
 assert.ok(!$$('a').some(a => /utm_|consensus\.app/.test(a.href)));
 // Aa cycles three sizes and is remembered.
 $('#sizeBtn').click(); assert.equal(w.document.documentElement.dataset.textsize, '1'); assert.equal(w.localStorage.getItem('durianleaf-textsize'), '1');
@@ -102,6 +102,24 @@ assert.match(decodeURIComponent($('#shareWa').href), /stanleywoosweeleong\.githu
 assert.ok($('#shareDlg .wb-link[href="https://woobrothers.my/"]'));
 assert.ok($('#shareDlg svg.qr path'));
 $('#shareClose').click(); assert.equal($('#shareDlg').hidden, true);
+// Flowering check: prefilled from the journal (mature flush), then verdicts in each case.
+$('#tab-flowering').click();
+assert.equal($('#panel-flowering').hidden, false);
+assert.equal($('[data-fc="stage"][aria-pressed="true"]').dataset.v, 'mature');
+assert.equal($('#fc-prefill').hidden, false);
+assert.match($('#fc-result').textContent, /Answer the questions/);
+const tap = (q, v) => $('[data-fc="' + q + '"][data-v="' + v + '"]').click();
+tap('shoots', 'no'); tap('weather', 'dry'); tap('buds', 'no');
+assert.equal($('#fc-result').dataset.tone, 'ready');
+assert.match($('#fc-result').textContent, /Watch for flower buds/);
+tap('weather', 'wet'); assert.equal($('#fc-result').dataset.tone, 'hold');
+tap('shoots', 'yes'); assert.match($('#fc-result').textContent, /still pushing new shoots/);
+tap('stage', 'expanded'); assert.match($('#fc-result').textContent, /still young/);
+tap('buds', 'yes'); assert.equal($('#fc-result').dataset.tone, 'buds');
+assert.equal($$('[data-fc="weather"] svg').length, 3);
+assert.equal($$('#references .reference').length, 6);
+for (const l of ['zh', 'ms']) { $('#langBtn').click(); $('#langpick [data-lang="' + l + '"]').click(); assert.ok(!/Leaves are|Flower buds are/.test($('#fc-result').textContent), l); assert.equal($('[data-fc="buds"][aria-pressed="true"]').dataset.v, 'yes'); }
+$('#langBtn').click(); $('#langpick [data-lang="en"]').click();
 // Delete the observation and the flush.
 $('#tab-orchard').click();
 $$('.obs-delete').at(-1).click(); assert.equal($$('.observations li').length, 1);

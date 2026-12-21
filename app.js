@@ -91,13 +91,74 @@ $('#stage-cards').addEventListener('click', e => {
  const again = $(`.stage-pick[data-stage="${b.dataset.stage}"]`); if (again) again.focus({preventScroll:true});
 });
 
+/* ---------- Flowering tab: a quick check with a verdict ---------- */
+const fc = {stage:null, shoots:null, weather:null, buds:null};
+let fcFrom = '';
+const WX = {
+ dry:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#f2b632"/><g stroke="#e0941c" stroke-width="3" stroke-linecap="round"><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2"/></g></svg>',
+ some:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7" fill="#f2b632"/><path d="M14 33a8 8 0 0 1 2-15.6A10 10 0 0 1 35 19a7 7 0 0 1 0 14z" fill="#9fb0b8"/><path d="M20 38l-2 5M30 38l-2 5" stroke="#3b78b8" stroke-width="3" stroke-linecap="round"/></svg>',
+ wet:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 28a9 9 0 0 1 2.5-17.6A11 11 0 0 1 36 13a8 8 0 0 1 0 15z" fill="#7f8f99"/><path d="M15 33l-3 7M24 33l-3 7M33 33l-3 7M19 41l-2 4M28 41l-2 4" stroke="#2f6fb3" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+function prefillFlower() {
+ if (fc.stage) return;
+ const withObs = journals.filter(r => r.observations.length);
+ if (!withObs.length) return;
+ const last = r => r.observations.reduce((m, o) => o.date > m ? o.date : m, r.tipDate);
+ const r = withObs.reduce((a, b) => last(b) > last(a) ? b : a);
+ const idx = Math.max(0, ...r.observations.map(o => stages.findIndex(s => s.id === o.stage)));
+ fc.stage = stages[idx].id;
+ if (r.observations.some(o => ['flower-buds','flowering'].includes(o.stage))) fc.buds = 'yes';
+ fcFrom = r.name;
+}
+function fcGroup(q, title, opts) {
+ return `<span class="field-title" id="fcq-${q}">${tx(title)}</span><div class="choices${q === 'stage' ? ' fc-stages' : q === 'weather' ? ' fc-weather' : ''}" role="group" aria-labelledby="fcq-${q}">`
+  + opts.map(o => `<button type="button" class="choice" data-fc="${q}" data-v="${o.v}" aria-pressed="${fc[q] === o.v}">${o.art || ''}<span>${o.label}</span></button>`).join('') + '</div>';
+}
+function renderFlowerCheck() {
+ prefillFlower();
+ const pre = $('#fc-prefill');
+ pre.hidden = !fcFrom; if (fcFrom) pre.textContent = fill('fromJournal', {name: fcFrom});
+ $('#fc-questions').innerHTML =
+  fcGroup('stage', 'q1', stages.map(s => ({v:s.id, label:esc(pick(s.name)), art:stageArt(s.id)}))) +
+  fcGroup('shoots', 'q2', [{v:'yes', label:tx('yesSome')}, {v:'no', label:tx('no')}]) +
+  fcGroup('weather', 'q3', [{v:'dry', label:tx('dry'), art:WX.dry}, {v:'some', label:tx('someRain'), art:WX.some}, {v:'wet', label:tx('wet'), art:WX.wet}]) +
+  fcGroup('buds', 'q4', [{v:'yes', label:tx('yes')}, {v:'no', label:tx('no')}]);
+ renderVerdict();
+}
+function flowerVerdict() {
+ const today = localDate();
+ if (fc.buds === 'yes') return {tone:'buds', title:'vBuds', act:tx('vBudsDo'), why:tx('vBudsWhy')};
+ if (!fc.stage || !fc.shoots || !fc.weather || !fc.buds) return null;
+ const idx = stages.findIndex(s => s.id === fc.stage);
+ const later = showDate(addDays(today, 4));
+ if (idx < 3) return {tone:'wait', title:'vYoung', act:fill('vYoungDo', {date: later}), why:tx('whyLeaves')};
+ if (fc.shoots === 'yes') return {tone:'wait', title:'vShoots', act:fill('vShootsDo', {date: later}), why:tx('whyLeaves')};
+ if (fc.weather === 'dry') return {tone:'ready', title:'vReady', act:fill('vReadyDo', {date: showDate(addDays(today, 36))}), why:tx('vReadyWhy')};
+ return {tone:'hold', title:'vWait', act:tx('vWaitDo'), why:tx('vWaitWhy')};
+}
+function renderVerdict() {
+ const v = flowerVerdict(), box = $('#fc-result');
+ if (!v) { box.dataset.tone = 'none'; box.innerHTML = `<p class="fc-pending">${tx('fcPending')}</p>`; return; }
+ box.dataset.tone = v.tone;
+ box.innerHTML = `<p class="verdict-label">${tx('verdict')}</p><h3 class="verdict-title">${tx(v.title)}</h3><div class="verdict-part"><b>${tx('doNowLabel')}</b><p>${v.act}</p></div><div class="verdict-part"><b>${tx('whyLabel')}</b><p>${v.why}</p></div>`;
+}
+$('#fc-questions').addEventListener('click', e => {
+ const b = e.target.closest('[data-fc]'); if (!b) return;
+ fc[b.dataset.fc] = b.dataset.v;
+ document.querySelectorAll(`[data-fc="${b.dataset.fc}"]`).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+ renderVerdict();
+});
+
 /* ---------- Sources tab ---------- */
 function renderReferences() {
  const ref = (n, url, title, cite, a, b) => `<article class="reference panel"><span class="ref-number">[${n}]</span><div><h3 translate="no">${title}</h3><p class="cite">${cite}</p><p>${tx(a)}</p><p>${tx(b)}</p><a class="ref-link" href="${url}" target="_blank" rel="noopener noreferrer">${tx('readPaper')} ↗</a></div></article>`;
  $('#references').innerHTML =
   ref(1, 'https://doi.org/10.1007/BF02344241', 'Morphological and phenological characteristics of leaf development of <i>Durio zibethinus</i> Murray (Bombacaceae)', 'Ogawa, K.; Furukawa, A.; Hagihara, A.; Abdullah, A. M.; Awang, M. (1995). <em>Journal of Plant Research</em> 108: 511–515.', 'refFindings1', 'refLimits1') +
   ref(2, 'https://doi.org/10.1093/aob/mcj023', 'Leaf Life Span Plasticity in Tropical Seedlings Grown under Contrasting Light Regimes', 'Vincent, G. (2006). <em>Annals of Botany</em> 97(2): 245–255.', 'refFindings2', 'refLimits2') +
-  ref(3, 'https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2', 'The Effect of Shading and Leaf Flushing on the Ripening Pattern of Durians', `Siriphanich, J.; Pakcharoen, A.; Mohpraman, K.; Tisarum, R. (2011). <em>J. Japan. Soc. Hort. Sci.</em> 80: 365–371. ${tx('refMethods3')}`, 'refFindings3', 'refLimits3');
+  ref(3, 'https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en#page=2', 'The Effect of Shading and Leaf Flushing on the Ripening Pattern of Durians', `Siriphanich, J.; Pakcharoen, A.; Mohpraman, K.; Tisarum, R. (2011). <em>J. Japan. Soc. Hort. Sci.</em> 80: 365–371. ${tx('refMethods3')}`, 'refFindings3', 'refLimits3') +
+  ref(4, 'https://doi.org/10.6090/jarq.58.121', 'Effects of Paclobutrazol Application and Soil Mulching on Flower Induction and Physiological Conditions in Durian Trees (<i>Durio zibethinus</i> Murr.)', 'Kozai, N.; Higuchi, H.; Ogata, T.; Kondo, T.; Ugawa, S.; Yonemoto, Y. (2024). <em>JARQ</em> 58(2): 121–128.', 'refFindings4', 'refLimits4') +
+  ref(5, 'https://doi.org/10.1007/s00484-024-02819-x', 'Dry spells trigger durian flowering in aseasonal tropics', 'Eguchi, A.; Hassan, N.; Numata, S. (2025). <em>International Journal of Biometeorology</em> 69(2): 403–409.', 'refFindings5', 'refLimits5') +
+  ref(6, 'https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf', 'Durian for Hawai‘i', 'Love, K.; Gasik, L.; Paull, R. E. (2019). University of Hawai‘i at Mānoa, CTAHR, Fruit, Nut, and Beverage Crops F_N-53, p. 12.', 'refFindings6', 'refLimits6');
 }
 
 /* ---------- My orchard tab ---------- */
@@ -207,6 +268,7 @@ function showTab(tab, {push = false} = {}) {
  if (push && location.hash !== '#' + tab) history.pushState({tab}, '', '#' + tab);
  if (currentTab && currentTab !== tab) window.scrollTo(0, 0);
  currentTab = tab;
+ if (tab === 'flowering' && !fc.stage) renderFlowerCheck();
 }
 tabButtons.forEach((b, i) => {
  b.addEventListener('click', () => showTab(b.dataset.tab, {push: true}));
@@ -216,7 +278,7 @@ window.addEventListener('popstate', () => showTab(tabFrom(location.hash) || 'sta
 window.addEventListener('hashchange', () => { const t = tabFrom(location.hash); if (t && t !== currentTab) showTab(t); });
 
 /* ---------- language: full-screen picker on first launch and from the header button ---------- */
-function render() { readDraft(); applyText(); renderStages(); renderReferences(); renderJournal(); }
+function render() { readDraft(); applyText(); renderStages(); renderReferences(); renderJournal(); renderFlowerCheck(); }
 const langpick = $('#langpick');
 const behind = () => document.querySelectorAll('body>header,body>nav,body>main,body>footer');
 function showPicker(on) {

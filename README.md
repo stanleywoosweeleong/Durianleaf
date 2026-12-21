@@ -8,7 +8,7 @@ Live: https://stanleywoosweeleong.github.io/Durianleaf/
 
 - **Leaf stages**: five drawn stages (tip, opening, full expansion, hardening, mature flush). Tapping a picture opens "what to do now" and the next stage to watch for.
 - **My orchard**: flush journal with a "look again by" date for each flush, observations entered with tappable stage buttons, JSON backup export/import. Records stay in the browser on that phone.
-- **Flowering**: what a mature flush does and does not tell you about flowering.
+- **Flowering**: a quick check (newest leaves, new shoots, last 2 weeks' weather, flower buds) that gives a verdict, what to do now, a look-again date and the reason with sources. It does not prescribe water stress or chemicals.
 - **Sources**: the three studies, their findings and their limits, with DOI or publisher links.
 
 ## Standard features (same as PhotoSyn and the other recent apps)
@@ -36,4 +36,8 @@ Storage keys are unchanged from earlier versions (`durianleaf-journal-v1`, `duri
 2. Vincent G (2006). Leaf life span plasticity in tropical seedlings grown under contrasting light regimes. *Annals of Botany* 97(2): 245–255. https://doi.org/10.1093/aob/mcj023
 3. Siriphanich J, Pakcharoen A, Mohpraman K, Tisarum R (2011). The effect of shading and leaf flushing on the ripening pattern of durians. *J. Japan. Soc. Hort. Sci.* 80: 365–371 (methods, p. 366). https://www.jstage.jst.go.jp/article/jjshs1/80/3/80_3_365/_pdf/-char/en
 
-The app does not judge flowering readiness or prescribe flower-induction treatments.
+4. Kozai N et al. (2024). Effects of paclobutrazol application and soil mulching on flower induction and physiological conditions in durian trees. *JARQ* 58(2): 121–128. https://doi.org/10.6090/jarq.58.121
+5. Eguchi A, Hassan N, Numata S (2025). Dry spells trigger durian flowering in aseasonal tropics. *Int J Biometeorol* 69(2): 403–409. https://doi.org/10.1007/s00484-024-02819-x
+6. Love K, Gasik L, Paull RE (2019). Durian for Hawai‘i. UH CTAHR F_N-53. https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/F_N-53.pdf
+
+The flowering check only says when to watch; it does not prescribe flower-induction treatments.
