@@ -45,23 +45,23 @@ function persist(next) {
 }
 
 /* ---------- illustrations: a durian shoot at each stage ---------- */
+// One long, pointed durian leaf; x,y = leaf base, ang = direction in degrees (0 = right, 90 = hanging down).
 function leaf(x, y, len, ang, w, fill, vein) {
  const L = len, W = w;
- const body = `M0 0C${L*.18} ${-W*1.05} ${L*.62} ${-W} ${L} 0C${L*.62} ${W} ${L*.18} ${W*1.05} 0 0Z`;
- const veins = [.28,.48,.68].map(f => `M${L*f} 0L${L*(f+.12)} ${-W*.62}M${L*f} 0L${L*(f+.12)} ${W*.62}`).join('');
- return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="${body}" fill="${fill}"/><path d="M0 0L${L*.97} 0${veins}" stroke="${vein}" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`;
+ const body = `M0 0C${L*.2} ${-W*1.2} ${L*.6} ${-W*1.1} ${L*.86} ${-W*.3}Q${L*.94} ${-W*.08} ${L} 0Q${L*.94} ${W*.08} ${L*.86} ${W*.3}C${L*.6} ${W*1.1} ${L*.2} ${W*1.2} 0 0Z`;
+ const veins = L < 20 ? '' : [.25,.42,.59,.74].map(f => `M${L*f} 0L${L*(f+.1)} ${-W*.75}M${L*f} 0L${L*(f+.1)} ${W*.75}`).join('');
+ return `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="${body}" fill="${fill}"/><path d="M0 0L${L*.96} 0${veins}" stroke="${vein}" stroke-width=".9" fill="none" stroke-linecap="round"/></g>`;
 }
 function stageArt(id) {
- const twig = '<path d="M14 112Q34 88 52 70T78 30" stroke="#7b5b3c" stroke-width="5" fill="none" stroke-linecap="round"/>';
- // An older, already mature leaf lower on the twig, for comparison in every picture.
- const old = leaf(36, 88, 46, 168, 11, '#2f5b3a', '#6f9a63');
- let top = '';
- if (id === 'tip') top = '<path d="M78 31C75 20 78 9 83 3C87 11 86 22 80 32Z" fill="#b98b4f" stroke="#8a6436" stroke-width="1"/><path d="M80 31C80 22 82 12 83 5" stroke="#e1c08a" stroke-width="1.2" fill="none"/>';
- if (id === 'opening') top = leaf(78,31,20,-78,5,'#c9a45c','#8a6a3a') + leaf(78,31,17,-40,4.5,'#cfae68','#8a6a3a') + leaf(77,33,15,-128,4,'#c39a55','#8a6a3a') + '<path d="M78 31 80 20" stroke="#8a6436" stroke-width="2.5" stroke-linecap="round"/>';
- if (id === 'expanded') top = leaf(78,32,40,62,10,'#bed27e','#8ea65a') + leaf(76,35,38,112,9.5,'#c4d684','#8ea65a') + leaf(79,30,34,28,9,'#b8cf78','#8ea65a') + '<path d="M78 31 81 22" stroke="#7b5b3c" stroke-width="3" stroke-linecap="round"/>';
- if (id === 'hardened') top = leaf(78,32,42,22,10.5,'#6f9a55','#a9c78f') + leaf(76,35,40,150,10,'#77a05b','#a9c78f') + leaf(79,30,36,-22,9.5,'#6a9551','#a9c78f') + '<path d="M78 31 81 21" stroke="#7b5b3c" stroke-width="3" stroke-linecap="round"/>';
- if (id === 'mature') top = leaf(78,32,44,6,11,'#2f5b3a','#6f9a63') + leaf(76,35,42,168,10.5,'#34613f','#6f9a63') + leaf(79,30,38,-40,10,'#2c5637','#6f9a63') + '<path d="M78 31C77 25 79 20 81 17C83 21 82 26 80 31Z" fill="#7b5b3c"/>';
- return `<svg class="stage-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect width="120" height="120" rx="14" fill="#f3efe1"/>${twig}${old}${top}</svg>`;
+ // Older wood and one mature leaf from the previous flush, the same in every picture, for comparison.
+ let art = '<path d="M8 114C32 98 52 82 66 60" stroke="#7b5b3c" stroke-width="5" fill="none" stroke-linecap="round"/>' + leaf(30, 99, 44, 12, 6.5, '#2f5b3a', '#6f9a63');
+ const shoot = (x, y, w) => `<path d="M66 60L${x} ${y}" stroke="#86643f" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ if (id === 'tip') art += '<path d="M65 61C66 48 72 36 80 28C80 40 75 52 68 62Z" fill="#b98b4f" stroke="#8a6436" stroke-width="1"/><path d="M67 59C70 49 74 40 79 31" stroke="#e7c992" stroke-width="1.1" fill="none"/>';
+ if (id === 'opening') art += shoot(78, 40, 3) + leaf(72,50,19,-5,4.4,'#cfa95f','#9a7742') + leaf(75,45,17,-125,4,'#c69e57','#9a7742') + leaf(78,40,16,-62,3.8,'#d4b26c','#9a7742');
+ if (id === 'expanded') art += shoot(88, 28, 3.4) + leaf(71,52,40,118,5.6,'#c3d685','#8fa85c') + leaf(78,42,40,88,5.6,'#bfd47f','#8fa85c') + leaf(85,33,38,58,5.4,'#c8da8a','#8fa85c') + '<path d="M88 28 91 20" stroke="#c9a45c" stroke-width="2.5" stroke-linecap="round"/>';
+ if (id === 'hardened') art += shoot(88, 28, 3.6) + leaf(71,52,42,40,6,'#6f9a55','#aac88f') + leaf(78,42,42,138,6,'#77a05b','#aac88f') + leaf(85,33,40,25,5.8,'#6a9551','#aac88f') + '<path d="M88 28 90 20" stroke="#9c7a48" stroke-width="2.5" stroke-linecap="round"/>';
+ if (id === 'mature') art += shoot(88, 28, 4) + leaf(71,52,44,14,6.4,'#2f5b3a','#6f9a63') + leaf(78,42,42,172,6.2,'#34613f','#6f9a63') + leaf(85,33,40,-8,6,'#2c5637','#6f9a63') + '<path d="M87 29C86 24 88 19 90 16C92 20 91 25 89 29Z" fill="#7b5b3c"/>';
+ return `<svg class="stage-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect width="120" height="120" rx="14" fill="#f3efe1"/>${art}</svg>`;
 }
 
 /* ---------- static text ---------- */
