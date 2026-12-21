@@ -108,7 +108,7 @@ main{max-width:1120px;margin:0 auto;padding:0 16px 40px}
  .stage-foot.open .timing{display:block}
  .stage-foot.open .timing:last-child{padding-bottom:12px}
  .note{padding:14px;gap:10px}
- .fc-stages{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+
 }.pick-first{grid-column:1/-1;margin:0;padding:12px 14px;border:2px dashed #a9b98f;border-radius:10px;font-weight:600;color:#2e4325;background:#fbfaf3}
 .note{display:flex;gap:14px;margin-top:16px;padding:16px 18px;border-radius:12px;background:#ece8d8;font-size:1.0625rem;line-height:1.6}
 .note p{margin:6px 0 0;color:var(--sub)}
@@ -265,3 +265,10 @@ html.picking,html.picking body{overflow:hidden}
 }}
 /* Desktop: the five leaf pictures in the Flowering check fill the row like the other answer rows. */
 @media(min-width:760px){.fc-stages{grid-template-columns:repeat(5,minmax(0,1fr))}.fc-stages .stage-art{width:88px;height:88px}}
+/* Phones: flowering choices as full-width rows, picture on the left, so long labels never squeeze. */
+@media(max-width:759px){
+ .fc-stages,.fc-weather{grid-template-columns:minmax(0,1fr)}
+ .fc-stages .choice,.fc-weather .choice{flex-direction:row;justify-content:flex-start;gap:12px;padding:6px 12px;text-align:left;min-height:56px}
+ .fc-stages .stage-art{width:56px;height:56px;flex:none}
+ .fc-weather svg{width:34px;height:34px;flex:none}
+}
