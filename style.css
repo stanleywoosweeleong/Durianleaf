@@ -22,8 +22,8 @@ p{margin:0 0 10px}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;background:var(--green);color:#f1f8ed;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
 .brand>div{min-width:0}
-.brandmark{flex:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid #557565;border-radius:12px}
-.brandmark svg{width:34px;height:34px}
+.brandmark{flex:none;display:block;width:40px;height:40px}
+.brandmark img{width:40px;height:40px;border-radius:10px;display:block}
 .brand b{display:block;font-size:1.3rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .brand small{display:block;font-size:.8125rem;letter-spacing:.14em;color:#cfe0c6;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header-tools{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
@@ -33,7 +33,7 @@ p{margin:0 0 10px}
 .hbtn svg{width:22px;height:22px;display:block}
 .hbtn .aa{font-size:1.2rem;font-weight:750;letter-spacing:-.02em;line-height:1}
 #sizeBtn[data-level="1"]{background:#2b4d41}#sizeBtn[data-level="2"]{background:#3d6556}
-@media(max-width:400px){.top{gap:8px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.brand{gap:8px}.brandmark{width:38px;height:38px}.brandmark svg{width:28px;height:28px}.brand b{font-size:1.125rem}.header-tools{gap:5px}.hbtn{min-width:44px;padding:0 7px}.hbtn.icon{min-width:42px;padding:0 6px}}
+@media(max-width:400px){.top{gap:8px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}.brand{gap:8px}.brandmark,.brandmark img{width:36px;height:36px}.brand b{font-size:1.125rem}.header-tools{gap:5px}.hbtn{min-width:44px;padding:0 7px}.hbtn.icon{min-width:42px;padding:0 6px}}
 
 /* Tabs: icons are the same in every language; the label shows only the chosen language. */
 .tabbar{display:flex;position:sticky;top:0;z-index:20;gap:6px;justify-content:center;background:var(--green);border-top:1px solid #2f5a49;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
