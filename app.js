@@ -79,9 +79,9 @@ let chosenStage = null;
 function renderStages() {
  $('#stage-cards').innerHTML = stages.map((s, i) => {
   const open = chosenStage === s.id, nxt = stages[i+1];
-  return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-day${s.lasts.en === 'No day count' ? '' : ' sourced'}">${tx('lastsLabel')}: ${esc(pick(s.lasts))}</span><span class="stage-day${s.measured ? ' sourced' : ''}">${tx('dayCount')}: ${esc(pick(s.day))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
+  return `<div class="stage-card${s.measured ? ' measured' : ''}${open ? ' chosen' : ''}"><button type="button" class="stage-pick" data-stage="${s.id}" aria-expanded="${open}" aria-controls="next-${s.id}">${stageArt(s.id)}<span class="stage-text"><span class="stage-num">${i+1}</span><span class="stage-name">${esc(pick(s.name))}</span><span class="stage-day${s.lasts.en === 'No day count' ? '' : ' sourced'}">${tx('lastsLabel')}${tx('colon')}${esc(pick(s.lasts))}</span><span class="stage-day${s.measured ? ' sourced' : ''}">${tx('dayCount')}${tx('colon')}${esc(pick(s.day))}</span><span class="stage-desc">${esc(pick(s.desc))}</span></span></button>`
    + `<div class="stage-next" id="next-${s.id}"${open ? '' : ' hidden'}><b>${tx('doNow')}</b><p>${esc(pick(s.next))}</p>${nxt ? `<p class="next-stage">${tx('nextStage')}<strong>${esc(pick(nxt.name))}</strong></p>` : ''}</div>`
-   + `<div class="stage-foot"><p class="timing"><b>${tx('lastsLabel')}:</b> ${esc(pick(s.lastsText))}</p><p class="timing"><b>${tx('dayCount')}:</b> ${esc(pick(s.timing))}</p></div></div>`;
+   + `<div class="stage-foot"><p class="timing"><b>${tx('lastsLabel')}${tx('colon')}</b>${esc(pick(s.lastsText))}</p><p class="timing"><b>${tx('dayCount')}${tx('colon')}</b>${esc(pick(s.timing))}</p></div></div>`;
  }).join('') + (chosenStage ? '' : `<p class="pick-first">${tx('pickFirst')}</p>`);
 }
 $('#stage-cards').addEventListener('click', e => {
