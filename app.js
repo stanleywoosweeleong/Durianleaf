@@ -142,7 +142,7 @@ function flowerVerdict() {
  const later = showDate(addDays(today, 4));
  if (idx < 3) return {tone:'wait', title:'vYoung', act:fill('vYoungDo', {date: later}), why:tx('whyLeaves')};
  if (fc.shoots === 'yes') return {tone:'wait', title:'vShoots', act:fill('vShootsDo', {date: later}), why:tx('whyLeaves')};
- if (fc.weather === 'dry') return {tone:'ready', title:'vReady', act:fill('vReadyDo', {date: showDate(addDays(today, 36))}), why:tx('vReadyWhy')};
+ if (fc.weather === 'dry') return {tone:'ready', title:'vReady', act:fill('vReadyDo', {from: showDate(addDays(today, 21)), to: showDate(addDays(today, 42))}), why:tx('vReadyWhy')};
  return {tone:'hold', title:'vWait', act:tx('vWaitDo'), why:tx('vWaitWhy')};
 }
 function renderVerdict() {
