@@ -127,8 +127,7 @@ window.DL = {
 
   dayCount: {en:"Days from stage 1", zh:"从阶段1算起", ms:"Hari dari peringkat 1"},
   colon: {en:": ", zh:"：", ms:": "},
-  refMore: {en:"What the study found", zh:"研究发现了什么", ms:"Apa dapatan kajian"},
-  whyDays: {en:"Where these days come from", zh:"这些天数是怎么来的？", ms:"Bagaimana hari ini dikira"},
+  refMore: {en:"Study limits and link", zh:"研究局限与原文", ms:"Batas kajian dan pautan"},
   lastsLabel: {en:"How long it lasts", zh:"持续多久", ms:"Berapa lama"},
   matureWindow: {en:"Expected fully mature around {a} to {b}, 45–60 days after the tip [7].", zh:"预计在{a}至{b}左右完全成熟（露尖后45–60天 [7]）。", ms:"Dijangka matang sepenuhnya sekitar {a} hingga {b}, 45–60 hari selepas pucuk [7]."},
   refFindings7: {en:"Findings: advice from the Kasetsart University Plant Health Clinic (Kamphaeng Saen campus) that a durian leaf flush is fully mature when it is about 45–60 days old.", zh:"研究结果：泰国农业大学（甘烹盛校区）植物健康诊所建议：榴莲新叶约45–60天时完全成熟。", ms:"Dapatan: nasihat Klinik Kesihatan Tumbuhan Universiti Kasetsart (kampus Kamphaeng Saen) bahawa kelompok daun durian matang sepenuhnya apabila berumur kira-kira 45–60 hari."},

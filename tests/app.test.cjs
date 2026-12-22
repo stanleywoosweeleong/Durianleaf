@@ -65,13 +65,8 @@ assert.ok($$('.stage-day.sourced').some(e => /Kira-kira hari 42/.test(e.textCont
 assert.ok($$('.stage-day.sourced').some(e => /Kira-kira 2 minggu/.test(e.textContent)));
 assert.ok($$('.stage-day.est').some(e => /hari 14–42 \(anggaran\)/.test(e.textContent)));
 assert.equal($$('.stage-day').filter(e => /Tiada data hari/.test(e.textContent)).length, 0);
-assert.equal($$('.foot-toggle').length, 5);
-assert.match($('.foot-toggle').textContent, /Bagaimana hari ini dikira/);
-$('.foot-toggle').click();
-assert.ok($('.stage-foot').classList.contains('open'));
-assert.equal($('.foot-toggle').getAttribute('aria-expanded'), 'true');
-$('.foot-toggle').click();
-assert.ok(!$('.stage-foot').classList.contains('open'));
+assert.equal($$('.foot-toggle').length, 0);
+assert.equal($$('.stage-foot .timing').length, 10);
 assert.equal($$('.hero h1 span').length, 2);
 $('.add-observation').click();
 assert.ok($('.obs-form'));
@@ -134,6 +129,8 @@ tap('stage', 'expanded'); assert.match($('#fc-result').textContent, /still young
 tap('buds', 'yes'); assert.equal($('#fc-result').dataset.tone, 'buds');
 assert.equal($$('[data-fc="weather"] svg').length, 3);
 assert.equal($$('#references .reference').length, 7);
+assert.equal($$('#references .ref-toggle').length, 7);
+assert.ok($('#references .reference > div > p:not(.cite)').textContent.length > 40);
 for (const l of ['zh', 'ms']) { $('#langBtn').click(); $('#langpick [data-lang="' + l + '"]').click(); assert.ok(!/Leaves are|Flower buds are/.test($('#fc-result').textContent), l); assert.equal($('[data-fc="buds"][aria-pressed="true"]').dataset.v, 'yes'); }
 $('#langBtn').click(); $('#langpick [data-lang="en"]').click();
 // Delete the observation and the flush.

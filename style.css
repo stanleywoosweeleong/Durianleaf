@@ -90,8 +90,7 @@ main{max-width:1120px;margin:0 auto;padding:0 16px 40px}
 .measured .badge{background:#d6e6bd;color:#24401e}
 .timing{font-size:1rem;line-height:1.5;color:var(--sub);margin:0}
 .timing+.timing{margin-top:8px}
-.foot-toggle{display:none}
-/* Phones: picture beside the number and name, day boxes full width, explanations folded behind a tap. */
+/* Phones: picture beside the number and name, day boxes full width, explanations shown under each card. */
 @media(max-width:759px){
  .stage-pick{grid-template-columns:76px minmax(0,1fr);column-gap:12px;row-gap:6px;align-items:center;padding:12px}
  .stage-text{display:contents}
@@ -100,13 +99,9 @@ main{max-width:1120px;margin:0 auto;padding:0 16px 40px}
  .stage-name{grid-column:2;grid-row:2;align-self:start;margin:0}
  .stage-day{grid-column:1 / -1;width:100%;margin:0;line-height:1.4;padding:4px 10px}
  .stage-desc{grid-column:1 / -1;margin-top:2px}
- .stage-foot{padding:0}
- .foot-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 12px;border:0;background:transparent;color:var(--green2);font-size:1rem;font-weight:700;text-align:left}
- .foot-toggle::after{content:"";flex:none;width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
- .stage-foot.open .foot-toggle::after{transform:rotate(-135deg);margin-top:4px}
- .stage-foot .timing{display:none;padding:0 12px}
- .stage-foot.open .timing{display:block}
- .stage-foot.open .timing:last-child{padding-bottom:12px}
+ .stage-foot{padding:10px 12px 12px}
+ .stage-foot .timing{font-size:1rem;line-height:1.5}
+ .stage-foot .timing+.timing{margin-top:6px}
  .note{padding:14px;gap:10px}
 
 }.pick-first{grid-column:1/-1;margin:0;padding:12px 14px;border:2px dashed #a9b98f;border-radius:10px;font-weight:600;color:#2e4325;background:#fbfaf3}
